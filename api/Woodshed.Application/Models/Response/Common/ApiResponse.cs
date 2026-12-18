@@ -1,9 +1,11 @@
+using MediatR;
+
 namespace Woodshed.Application.Models.Response.Common;
 
 public interface IApiResponse
 {
     bool Success { get; }
-    object? Data { get; }
+    bool HasData { get; }
 }
 
 public class ApiResponse<T> : IApiResponse
@@ -14,7 +16,7 @@ public class ApiResponse<T> : IApiResponse
     public T? Data { get; set; }
     public Dictionary<string, string[]>? Errors { get; set; }
 
-    object? IApiResponse.Data => Data;
+    bool IApiResponse.HasData => Data is not null && typeof(T) != typeof(Unit);
 
     public ApiResponse()
     {

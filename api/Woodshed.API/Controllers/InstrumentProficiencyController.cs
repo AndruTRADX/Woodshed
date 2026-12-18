@@ -12,6 +12,6 @@ public class InstrumentProficiencyController : BaseApiController
     [HttpGet]
     public async Task<ActionResult<ApiResponse<IReadOnlyList<InstrumentProficiencyResponse>>>> Get()
     {
-        return await Mediator.Send(new GetInstrumentProficienciesQuery());
+        return await Send(new GetInstrumentProficienciesQuery());
     }
 }

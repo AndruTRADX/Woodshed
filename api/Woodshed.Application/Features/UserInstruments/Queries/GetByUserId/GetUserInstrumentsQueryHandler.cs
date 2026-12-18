@@ -14,23 +14,16 @@ public class GetUserInstrumentsQueryHandler(IUnitOfWork unitOfWork, IMapper mapp
     {
         var instruments = await cacheService.GetOrCreateAsync(
             CacheKeys.UserInstrument(request.UserId),
-            async _ =>
+            async ct =>
             {
                 var entities = await unitOfWork.Repository<UserInstrument>().GetAsync(
                     predicate: x => x.UserId == request.UserId,
-                    includes: [x => x.Instrument, x => x.Proficiency]
+                    includes: [x => x.Instrument, x => x.Proficiency],
+                    cancellationToken: ct
                 );
 
-                var responses = mapper.Map<List<UserInstrumentResponse>>(entities);
-
-                foreach (var instrument in responses)
-                {
-                    cacheService.Set(CacheKeys.UserInstrument(instrument.UserId, instrument.InstrumentId), instrument, group: CacheKeys.UserInstrumentGroup);
-                }
-
-                return responses;
+                return mapper.Map<List<UserInstrumentResponse>>(entities);
             },
-            group: CacheKeys.UserInstrumentGroup,
             cancellationToken: cancellationToken
         );
 

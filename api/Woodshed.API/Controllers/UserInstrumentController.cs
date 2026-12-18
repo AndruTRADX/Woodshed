@@ -17,24 +17,24 @@ public class UserInstrumentController : BaseApiController
     [HttpGet("{userId}")]
     public async Task<ActionResult<ApiResponse<IReadOnlyList<UserInstrumentResponse>>>> GetByUserId(string userId)
     {
-        return await Mediator.Send(new GetUserInstrumentsQuery() { UserId = userId });
+        return await Send(new GetUserInstrumentsQuery() { UserId = userId });
     }
 
     [HttpPost()]
     public async Task<ActionResult<ApiResponse<Unit>>> Create(CreateUserInstrumentRequest request)
     {
-        return await Mediator.Send(new CreateUserInstrumentCommand() { Request = request });
+        return await Send(new CreateUserInstrumentCommand() { Request = request });
     }
 
     [HttpPut("{id}")]
     public async Task<ActionResult<ApiResponse<Unit>>> Update(string id, [FromBody] UpdateUserInstrumentRequest request)
     {
-        return await Mediator.Send(new UpdateUserInstrumentCommand() { InstrumentId = id, Request = request });
+        return await Send(new UpdateUserInstrumentCommand() { InstrumentId = id, Request = request });
     }
 
     [HttpDelete("{id}")]
     public async Task<ActionResult<ApiResponse<Unit>>> Delete(string id)
     {
-        return await Mediator.Send(new DeleteUserInstrumentCommand() { InstrumentId = id});
+        return await Send(new DeleteUserInstrumentCommand() { InstrumentId = id});
     }
 }

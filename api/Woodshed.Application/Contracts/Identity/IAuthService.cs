@@ -5,6 +5,6 @@ namespace Woodshed.Application.Contracts.Identity;
 
 public interface IAuthService
 {
-    Task<RegisterUserResponse> RegisterUserAsync(RegisterUserRequest request);
+    Task<RegisterUserResponse> RegisterUserAsync(RegisterUserRequest request, CancellationToken cancellationToken);
     Task SignOutAsync();
 }

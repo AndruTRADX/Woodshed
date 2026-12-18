@@ -14,7 +14,10 @@ public class UpdatePostCommentCommandHandler(IUnitOfWork unitOfWork, IUserAccess
     {
         var userId = userAccessor.GetUserId();
 
-        var response = await unitOfWork.Repository<PostComment>().GetFirstAsync(predicate: x => x.Id == request.CommentId && x.PostId == request.PostId)
+        var response = await unitOfWork.Repository<PostComment>().GetFirstAsync(
+            predicate: x => x.Id == request.CommentId && x.PostId == request.PostId,
+            enableTracking: true,
+            cancellationToken: cancellationToken)
             ?? throw new NotFoundException(nameof(PostComment), request.CommentId);
 
         response.PrepareUpdate(userId);

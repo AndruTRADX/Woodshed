@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http.Features;
 using Woodshed.API.ExceptionHandlers;
@@ -13,7 +14,8 @@ public static class ApiServiceRegistration
         services.AddControllers(options =>
         {
             options.Filters.Add<NoContentFilter>();
-        });
+        })
+        .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
         services.AddProblemDetails();
         services.AddExceptionHandler<NotFoundExceptionHandler>();

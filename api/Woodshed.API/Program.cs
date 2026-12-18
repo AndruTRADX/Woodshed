@@ -1,4 +1,3 @@
-using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.SignalR;
@@ -16,13 +15,15 @@ using Woodshed.Infrastructure.Persistence;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllers()
-    .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
-builder.Services.AddOpenApi();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddSingleton<HubRateLimitFilter>();
-builder.Services.AddSignalR(options => options.AddFilter<HubRateLimitFilter>());
+builder.Services.AddSingleton<HubUserContextFilter>();
+builder.Services.AddSignalR(options =>
+{
+    options.AddFilter<HubRateLimitFilter>();
+    options.AddFilter<HubUserContextFilter>();
+});
 builder.Services.AddApiRateLimiting();
 
 // Behind a reverse proxy (nginx, Caddy...) this restores the real client IP and scheme.
@@ -89,7 +90,6 @@ app.UseCors("CorsPolicy");
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
     app.UseSwagger();
     app.UseSwaggerUI();
 }

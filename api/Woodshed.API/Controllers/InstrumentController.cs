@@ -13,12 +13,12 @@ public class InstrumentController : BaseApiController
     [HttpGet]
     public async Task<ActionResult<ApiResponse<IReadOnlyList<InstrumentResponse>>>> Get()
     {
-        return await Mediator.Send(new GetInstrumentsQuery());
+        return await Send(new GetInstrumentsQuery());
     }
 
     [HttpGet("{id}")]
     public async Task<ActionResult<ApiResponse<InstrumentResponse>>> GetById(string id)
     {
-        return await Mediator.Send(new GetInstrumentByIdQuery() { Id = id });
+        return await Send(new GetInstrumentByIdQuery() { Id = id });
     }
 }

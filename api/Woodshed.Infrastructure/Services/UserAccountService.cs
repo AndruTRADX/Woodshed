@@ -45,7 +45,7 @@ public class UserAccountService(UserManager<ApplicationUser> userManager, IUnitO
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return mapper.Map<UserAccountResponse>(user);
+        return await GetUserAccount(userId, cancellationToken, new { currentUserId = userId });
     }
 
     public async Task<Photo> AddPhotoAsync(string userId, string url, string publicId, CancellationToken cancellationToken)

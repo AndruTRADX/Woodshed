@@ -15,7 +15,8 @@ public class DeletePostCommentCommandHandler(IUnitOfWork unitOfWork, IUserAccess
 
         var comment = await unitOfWork.Repository<PostComment>().GetFirstAsync(
             predicate: x => x.Id == request.CommentId && x.PostId == request.PostId,
-            enableTracking: true
+            enableTracking: true,
+            cancellationToken: cancellationToken
         )
             ?? throw new NotFoundException(nameof(PostComment), request.CommentId);
 

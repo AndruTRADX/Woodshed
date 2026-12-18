@@ -1,10 +1,11 @@
-using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.SignalR;
+using Woodshed.Application.Exceptions;
 using Woodshed.Application.Features.PostComments.Commands.Create;
 using Woodshed.Application.Features.PostComments.Commands.Delete;
 using Woodshed.Application.Features.PostComments.Queries.GetPaged;
+using Woodshed.Application.Features.Posts.Queries.GetById;
 using Woodshed.Application.Models.Request.PostComments;
 using Woodshed.Application.Models.Response.Common;
 using Woodshed.Application.Models.Response.PostComments;
@@ -18,17 +19,18 @@ public interface ICommentClient
 }
 
 [Authorize]
-public class PostCommentHub(IMediator mediator, IHttpContextAccessor httpContextAccessor) : Hub<ICommentClient>
+public class PostCommentHub(IMediator mediator) : Hub<ICommentClient>
 {
     public override async Task OnConnectedAsync()
     {
-        var httpContext = Context.GetHttpContext();
-        var postId = httpContext!.Request.Query["postId"];
+        var postId = Context.GetHttpContext()?.Request.Query["postId"].ToString();
 
-        if (string.IsNullOrEmpty(postId))
-            throw new HubException("No post with this ID");
+        if (string.IsNullOrWhiteSpace(postId))
+            throw new HubException("A postId is required");
 
-        await Groups.AddToGroupAsync(Context.ConnectionId, postId!);
+        await SendAndUnwrap(new GetPostByIdQuery { Id = postId });
+
+        await Groups.AddToGroupAsync(Context.ConnectionId, postId);
         await base.OnConnectedAsync();
     }
 
@@ -54,18 +56,16 @@ public class PostCommentHub(IMediator mediator, IHttpContextAccessor httpContext
 
     private async Task<T> SendAndUnwrap<T>(IRequest<ApiResponse<T>> request)
     {
-        httpContextAccessor.HttpContext = Context.GetHttpContext();
-
         try
         {
-            var response = await mediator.Send(request);
+            var response = await mediator.Send(request, Context.ConnectionAborted);
             return response.Data!;
         }
-        catch (ValidationException ex)
+        catch (FluentValidation.ValidationException ex)
         {
             throw new HubException(string.Join(" ", ex.Errors.Select(e => e.ErrorMessage).Distinct()));
         }
-        catch (ApplicationException ex)
+        catch (Exception ex) when (ex.IsExpected())
         {
             throw new HubException(ex.Message);
         }

@@ -1,7 +1,6 @@
 using System.Globalization;
 using System.Security.Claims;
 using System.Threading.RateLimiting;
-using Microsoft.AspNetCore.RateLimiting;
 using Woodshed.Application.Models.Response.Common;
 
 namespace Woodshed.API.Security;

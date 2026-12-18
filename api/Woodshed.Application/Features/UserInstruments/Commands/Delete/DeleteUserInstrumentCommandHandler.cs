@@ -15,15 +15,12 @@ public class DeleteUserInstrumentCommandHandler(IUnitOfWork unitOfWork, IUserAcc
         var userId = userAccessor.GetUserId();
 
         var response = await unitOfWork.Repository<UserInstrument>().GetFirstAsync
-            (x => x.UserId.Equals(userId) && x.InstrumentId.Equals(request.InstrumentId))
+            (predicate: x => x.UserId.Equals(userId) && x.InstrumentId.Equals(request.InstrumentId), enableTracking: true, cancellationToken: cancellationToken)
             ?? throw new NotFoundException(nameof(UserInstrument), $"{request.InstrumentId}");
 
         unitOfWork.Repository<UserInstrument>().DeleteEntity(response);
 
-        var rows = await unitOfWork.SaveChangesAsync(cancellationToken);
-
-        if (rows <= 0)
-            throw new ApplicationException("The instrument of the user could not be deleted");
+        await unitOfWork.SaveChangesAsync(cancellationToken);
 
         cache.Remove(CacheKeys.UserInstrument(userId));
 

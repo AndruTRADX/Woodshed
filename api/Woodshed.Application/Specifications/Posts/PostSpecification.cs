@@ -1,36 +1,21 @@
-using System;
+using System.Linq.Expressions;
 using Woodshed.Domain;
 
 namespace Woodshed.Application.Specifications.Posts;
 
 public class PostSpecification : BaseSpecification<Post>
 {
-    public PostSpecification(PostSpecificationParams specParams, string? userId) : base(
-        x =>
-            (string.IsNullOrWhiteSpace(specParams.UserId) || x.UserId.Equals(specParams.UserId))
-            && (!specParams.IsMyPost || (!string.IsNullOrWhiteSpace(userId) && x.UserId.Equals(userId)))
-    )
+    public PostSpecification(PostSpecificationParams specParams, string? userId) : base(BuildCriteria(specParams, userId))
     {
-        ApplyPaging(specParams.PageSize * (specParams.PageIndex - 1), specParams.PageSize);
+        ApplyPaging(specParams);
 
-        if (!string.IsNullOrWhiteSpace(specParams.Sort))
-        {
-            switch (specParams.Sort)
-            {
-                case "createdAt":
-                    AddOrderBy(p => p.CreatedAt);
-                    break;
-                case "CreatedAtDesc":
-                    AddOrderByDescending(p => p.CreatedAt);
-                    break;
-                default:
-                    AddOrderByDescending(p => p.CreatedAt);
-                    break;
-            }
-        }
-        else
-        {
-            AddOrderByDescending(p => p.CreatedAt);
-        }
+        ApplyDateSort(specParams.Sort, p => p.CreatedAt, newestFirstByDefault: true);
+    }
+
+    public static Expression<Func<Post, bool>> BuildCriteria(PostSpecificationParams specParams, string? userId)
+    {
+        return x =>
+            (string.IsNullOrWhiteSpace(specParams.UserId) || x.UserId.Equals(specParams.UserId))
+            && (!specParams.IsMyPost || (!string.IsNullOrWhiteSpace(userId) && x.UserId.Equals(userId)));
     }
 }

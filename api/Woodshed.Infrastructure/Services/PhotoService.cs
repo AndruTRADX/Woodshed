@@ -2,9 +2,7 @@ using CloudinaryDotNet;
 using CloudinaryDotNet.Actions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Options;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Formats.Webp;
-using SixLabors.ImageSharp.Processing;
+using SkiaSharp;
 using Woodshed.Application.Contracts.Photos;
 using Woodshed.Application.Models.Photos;
 using Woodshed.Infrastructure.Models;
@@ -14,6 +12,7 @@ namespace Woodshed.Infrastructure.Services;
 public class PhotoService : IPhotoService
 {
     private const int MaxStoredDimensionPx = 2048;
+    private const int WebpQuality = 85;
 
     private readonly Cloudinary _cloudinary;
     private readonly CloudinarySettings _cloudinarySettings;
@@ -38,13 +37,13 @@ public class PhotoService : IPhotoService
 
         if (result.Error != null)
         {
-            throw new ApplicationException(result.Error.Message);
+            throw new InvalidOperationException(result.Error.Message);
         }
 
         return result.Result;
     }
 
-    public async Task<PhotoUploadResults?> UploadPhoto(IFormFile file)
+    public async Task<PhotoUploadResults?> UploadPhoto(IFormFile file, CancellationToken cancellationToken)
     {
         if (file.Length == 0)
         {
@@ -52,28 +51,7 @@ public class PhotoService : IPhotoService
         }
 
         await using var originalStream = file.OpenReadStream();
-
-        using var image = await Image.LoadAsync(originalStream);
-
-        image.Mutate(x => x.AutoOrient());
-
-        if (image.Width > MaxStoredDimensionPx || image.Height > MaxStoredDimensionPx)
-        {
-            image.Mutate(x => x.Resize(new ResizeOptions
-            {
-                Mode = ResizeMode.Max,
-                Size = new SixLabors.ImageSharp.Size(MaxStoredDimensionPx, MaxStoredDimensionPx),
-            }));
-        }
-
-        using var reEncodedStream = new MemoryStream();
-        await image.SaveAsync(reEncodedStream, new WebpEncoder
-        {
-            FileFormat = WebpFileFormatType.Lossy,
-            Quality = 85,
-            SkipMetadata = true,
-        });
-        reEncodedStream.Position = 0;
+        await using var reEncodedStream = ReEncodeAsWebp(originalStream);
 
         var uploadParams = new ImageUploadParams
         {
@@ -82,11 +60,11 @@ public class PhotoService : IPhotoService
             Format = "webp"
         };
 
-        var uploadResults = await _cloudinary.UploadAsync(uploadParams);
+        var uploadResults = await _cloudinary.UploadAsync(uploadParams, cancellationToken);
 
         if (uploadResults.Error != null)
         {
-            throw new ApplicationException(uploadResults.Error.Message);
+            throw new InvalidOperationException(uploadResults.Error.Message);
         }
 
         return new PhotoUploadResults
@@ -94,5 +72,83 @@ public class PhotoService : IPhotoService
             PublicId = uploadResults.PublicId,
             Url = uploadResults.SecureUrl.AbsoluteUri
         };
+    }
+
+    private static MemoryStream ReEncodeAsWebp(Stream source)
+    {
+        using var codec = SKCodec.Create(source)
+            ?? throw new InvalidOperationException("The file is not a supported image");
+
+        using var decoded = SKBitmap.Decode(codec)
+            ?? throw new InvalidOperationException("The image could not be decoded");
+        using var oriented = AutoOrient(decoded, codec.EncodedOrigin);
+        using var resized = ResizeToFit(oriented, MaxStoredDimensionPx);
+        using var image = SKImage.FromBitmap(resized);
+        using var data = image.Encode(SKEncodedImageFormat.Webp, WebpQuality);
+
+        var output = new MemoryStream();
+        data.SaveTo(output);
+        output.Position = 0;
+
+        return output;
+    }
+
+    private static SKBitmap AutoOrient(SKBitmap bitmap, SKEncodedOrigin origin)
+    {
+        var swapsSides = origin is SKEncodedOrigin.LeftTop or SKEncodedOrigin.RightTop
+            or SKEncodedOrigin.RightBottom or SKEncodedOrigin.LeftBottom;
+
+        var width = swapsSides ? bitmap.Height : bitmap.Width;
+        var height = swapsSides ? bitmap.Width : bitmap.Height;
+
+        var oriented = new SKBitmap(bitmap.Info.WithSize(width, height));
+
+        using var canvas = new SKCanvas(oriented);
+
+        switch (origin)
+        {
+            case SKEncodedOrigin.TopRight:
+                canvas.Translate(width, 0);
+                canvas.Scale(-1, 1);
+                break;
+            case SKEncodedOrigin.BottomRight:
+                canvas.Translate(width, height);
+                canvas.RotateDegrees(180);
+                break;
+            case SKEncodedOrigin.BottomLeft:
+                canvas.Translate(0, height);
+                canvas.Scale(1, -1);
+                break;
+            case SKEncodedOrigin.LeftTop:
+                canvas.Scale(-1, 1);
+                canvas.RotateDegrees(90);
+                break;
+            case SKEncodedOrigin.RightTop:
+                canvas.Translate(width, 0);
+                canvas.RotateDegrees(90);
+                break;
+            case SKEncodedOrigin.RightBottom:
+                canvas.Translate(width, height);
+                canvas.Scale(-1, 1);
+                canvas.RotateDegrees(-90);
+                break;
+            case SKEncodedOrigin.LeftBottom:
+                canvas.Translate(0, height);
+                canvas.RotateDegrees(-90);
+                break;
+        }
+
+        canvas.DrawBitmap(bitmap, 0, 0, SKSamplingOptions.Default);
+
+        return oriented;
+    }
+
+    private static SKBitmap ResizeToFit(SKBitmap bitmap, int maxDimension)
+    {
+        var scale = Math.Min(1f, (float)maxDimension / Math.Max(bitmap.Width, bitmap.Height));
+        var width = Math.Max(1, (int)Math.Round(bitmap.Width * scale));
+        var height = Math.Max(1, (int)Math.Round(bitmap.Height * scale));
+
+        return bitmap.Resize(bitmap.Info.WithSize(width, height), new SKSamplingOptions(SKCubicResampler.Mitchell));
     }
 }

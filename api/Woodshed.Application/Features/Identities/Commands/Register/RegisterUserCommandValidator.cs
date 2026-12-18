@@ -20,7 +20,15 @@ public class RegisterUserCommandValidator : AbstractValidator<RegisterUserComman
             .MinimumLength(6)
             .WithMessage("Password is required and must have at least 6 characters")
             .MaximumLength(512)
-            .WithMessage("Password must not exceed 512 characters");
+            .WithMessage("Password must not exceed 512 characters")
+            .Matches("[0-9]")
+            .WithMessage("Password must contain at least one digit")
+            .Matches("[a-z]")
+            .WithMessage("Password must contain at least one lowercase letter")
+            .Matches("[A-Z]")
+            .WithMessage("Password must contain at least one uppercase letter")
+            .Matches("[^a-zA-Z0-9]")
+            .WithMessage("Password must contain at least one symbol");
 
         RuleFor(x => x.Account.NickName)
             .NotNull().NotEmpty()

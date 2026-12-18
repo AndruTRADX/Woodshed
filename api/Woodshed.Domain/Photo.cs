@@ -25,5 +25,8 @@ public class Photo : BaseDomainModel
     [MaxLength(36)]
     public string UserId { get; set; } = string.Empty;
 
+    [Column("created_at")]
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
     public ApplicationUser User { get; set; } = null!;
 }

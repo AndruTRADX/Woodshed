@@ -27,7 +27,7 @@ public class VideoService : IVideoService
         _cloudinary = new Cloudinary(new Account(settings.CloudName, settings.ApiKey, settings.ApiSecret));
     }
 
-    public async Task<VideoUploadResults?> UploadVideo(IFormFile file, CancellationToken cancellationToken = default)
+    public async Task<VideoUploadResults?> UploadVideo(IFormFile file, CancellationToken cancellationToken)
     {
         if (file.Length == 0)
         {
@@ -56,7 +56,7 @@ public class VideoService : IVideoService
 
         if (result.Error != null)
         {
-            throw new ApplicationException(result.Error.Message);
+            throw new InvalidOperationException(result.Error.Message);
         }
 
         var url = result.SecureUrl.AbsoluteUri;
@@ -81,7 +81,7 @@ public class VideoService : IVideoService
 
         if (result.Error != null)
         {
-            throw new ApplicationException(result.Error.Message);
+            throw new InvalidOperationException(result.Error.Message);
         }
 
         return result.Result;

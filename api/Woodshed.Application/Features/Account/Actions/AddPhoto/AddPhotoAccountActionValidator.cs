@@ -1,6 +1,6 @@
 using FluentValidation;
 using Microsoft.AspNetCore.Http;
-using SixLabors.ImageSharp;
+using SkiaSharp;
 
 namespace Woodshed.Application.Features.Account.Actions.AddPhoto;
 
@@ -33,24 +33,26 @@ public class AddPhotoAccountActionValidator : AbstractValidator<AddPhotoAccountA
                 .WithMessage("Kind of content not allowed.");
 
             RuleFor(x => x.Request.File)
-                .MustAsync(IsValidImageAsync)
+                .Must(IsValidImage)
                 .WithMessage("File is not an image or is corrupted.");
         });
     }
 
-    private static async Task<bool> IsValidImageAsync(IFormFile file, CancellationToken ct)
+    private static bool IsValidImage(IFormFile file)
     {
         try
         {
-            await using var stream = file.OpenReadStream();
-            var imageInfo = await Image.IdentifyAsync(stream, ct);
+            using var stream = file.OpenReadStream();
+            using var codec = SKCodec.Create(stream);
 
-            if (imageInfo is null) return false;
+            if (codec is null) return false;
 
-            return imageInfo.Width > 0
-                && imageInfo.Height > 0
-                && imageInfo.Width <= MaxDimensionPx
-                && imageInfo.Height <= MaxDimensionPx;
+            var info = codec.Info;
+
+            return info.Width > 0
+                && info.Height > 0
+                && info.Width <= MaxDimensionPx
+                && info.Height <= MaxDimensionPx;
         }
         catch
         {

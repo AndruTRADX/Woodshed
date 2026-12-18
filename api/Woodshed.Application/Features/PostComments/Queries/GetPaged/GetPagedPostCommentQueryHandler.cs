@@ -21,7 +21,7 @@ public class GetPagedPostCommentQueryHandler(IUnitOfWork unitOfWork, IMapper map
             .GetAllWithSpec<PostCommentResponse>(spec, mapper.ConfigurationProvider, cancellationToken, new { currentUserId });
 
         var specCount = new PostCommentCountSpecification(request, request.PostId);
-        var totalCount = await unitOfWork.Repository<PostComment>().CountAsync(specCount);
+        var totalCount = await unitOfWork.Repository<PostComment>().CountAsync(specCount, cancellationToken);
 
         var totalPages = Convert.ToInt32(Math.Ceiling(Convert.ToDecimal(totalCount) / Convert.ToDecimal(request.PageSize)));
 

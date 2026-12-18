@@ -8,11 +8,16 @@ using Woodshed.Domain.Identity;
 
 namespace Woodshed.Infrastructure.Security;
 
-public class UserAccessor(UserManager<ApplicationUser> userManager, IHttpContextAccessor httpContextAccessor) : IUserAccessor
+public class UserAccessor(
+    UserManager<ApplicationUser> userManager,
+    IHttpContextAccessor httpContextAccessor,
+    HubUserContext hubUserContext) : IUserAccessor
 {
+    private ClaimsPrincipal? CurrentPrincipal => hubUserContext.User ?? httpContextAccessor.HttpContext?.User;
+
     public async Task<UserResponse?> GetCurrentUserAsync()
     {
-        var claimsPrincipal = httpContextAccessor.HttpContext?.User;
+        var claimsPrincipal = CurrentPrincipal;
 
         if (claimsPrincipal == null) return null;
 
@@ -23,7 +28,7 @@ public class UserAccessor(UserManager<ApplicationUser> userManager, IHttpContext
         return new UserResponse
         {
             Id = user.Id,
-            NickName = user.NickName ?? "",
+            NickName = user.NickName,
             Email = user.Email,
             Name = user.Name,
             LastName = user.LastName,
@@ -35,7 +40,7 @@ public class UserAccessor(UserManager<ApplicationUser> userManager, IHttpContext
 
     public string GetUserId()
     {
-        var userId = httpContextAccessor.HttpContext?.User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var userId = CurrentPrincipal?.FindFirstValue(ClaimTypes.NameIdentifier);
 
         if (string.IsNullOrWhiteSpace(userId))
             throw new UnauthorizedException();

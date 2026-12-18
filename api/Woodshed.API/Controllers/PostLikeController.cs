@@ -16,18 +16,18 @@ public class PostLikeController : BaseApiController
     [HttpPost]
     public async Task<ActionResult<ApiResponse<string>>> Create(string postId)
     {
-        return await Mediator.Send(new CreatePostLikeCommand { PostId = postId });
+        return await Send(new CreatePostLikeCommand { PostId = postId });
     }
 
     [HttpGet]
     public async Task<ActionResult<ApiResponse<PagedResponse<PostLikeResponse>>>> GetPaged([FromQuery] GetPagedPostLikeQuery query)
     {
-        return await Mediator.Send(query);
+        return await Send(query);
     }
 
     [HttpDelete]
     public async Task<ActionResult<ApiResponse<Unit>>> Delete(string postId)
     {
-        return await Mediator.Send(new DeletePostLikeCommand { PostId = postId });
+        return await Send(new DeletePostLikeCommand { PostId = postId });
     }
 }

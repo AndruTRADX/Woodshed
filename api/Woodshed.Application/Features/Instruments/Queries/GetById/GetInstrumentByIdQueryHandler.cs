@@ -15,14 +15,13 @@ public class GetInstrumentByIdQueryHandler(IUnitOfWork unitOfWork, IMapper mappe
     {
         var instrument = await cache.GetOrCreateAsync(
             CacheKeys.Instrument(request.Id),
-            async _ =>
+            async ct =>
             {
                 var entity = await unitOfWork.Repository<Instrument>()
-                    .GetFirstAsync(x => x.Id == request.Id);
+                    .GetFirstAsync(predicate: x => x.Id == request.Id, cancellationToken: ct);
 
                 return entity is null ? null : mapper.Map<InstrumentResponse>(entity);
             },
-            group: CacheKeys.InstrumentsGroup,
             cancellationToken: cancellationToken)
             ?? throw new NotFoundException(nameof(Instrument), request.Id);
 

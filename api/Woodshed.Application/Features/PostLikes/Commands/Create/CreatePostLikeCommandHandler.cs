@@ -11,7 +11,7 @@ public class CreatePostLikeCommandHandler(IUnitOfWork unitOfWork, IUserAccessor 
 {
     public async Task<ApiResponse<string>> Handle(CreatePostLikeCommand request, CancellationToken cancellationToken)
     {
-        var response = await unitOfWork.Repository<Post>().GetFirstAsync(predicate: x => x.Id == request.PostId, enableTracking: true)
+        var response = await unitOfWork.Repository<Post>().GetFirstAsync(predicate: x => x.Id == request.PostId, enableTracking: true, cancellationToken: cancellationToken)
             ?? throw new NotFoundException(nameof(Post), request.PostId);
 
         var userId = userAccessor.GetUserId();

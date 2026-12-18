@@ -14,21 +14,20 @@ public class GetInstrumentsQueryHandler(IUnitOfWork unitOfWork, IMapper mapper, 
     {
         var instruments = await cache.GetOrCreateAsync<IReadOnlyList<InstrumentResponse>>(
             CacheKeys.Instruments,
-            async _ =>
+            async ct =>
             {
                 var entities = await unitOfWork.Repository<Instrument>()
-                    .GetAsync(orderBy: x => x.OrderBy(i => i.Name));
+                    .GetAsync(orderBy: x => x.OrderBy(i => i.Name), cancellationToken: ct);
 
                 var responses = mapper.Map<List<InstrumentResponse>>(entities);
 
                 foreach (var instrument in responses)
                 {
-                    cache.Set(CacheKeys.Instrument(instrument.Id), instrument, group: CacheKeys.InstrumentsGroup);
+                    cache.Set(CacheKeys.Instrument(instrument.Id), instrument);
                 }
 
                 return responses;
             },
-            group: CacheKeys.InstrumentsGroup,
             cancellationToken: cancellationToken
         );
 

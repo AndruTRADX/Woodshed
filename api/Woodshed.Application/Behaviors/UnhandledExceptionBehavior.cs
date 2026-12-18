@@ -1,6 +1,6 @@
-using FluentValidation;
 using MediatR;
 using Microsoft.Extensions.Logging;
+using Woodshed.Application.Exceptions;
 
 namespace Woodshed.Application.Behaviors;
 
@@ -15,7 +15,7 @@ public class UnhandledExceptionBehavior<TRequest, TResponse>(ILogger<TRequest> l
         {
             return await next(cancellationToken);
         }
-        catch (Exception ex) when (ex is not ValidationException and not ApplicationException and not OperationCanceledException)
+        catch (Exception ex) when (!ex.IsExpected() && ex is not OperationCanceledException)
         {
             var requestName = typeof(TRequest).Name;
             _logger.LogError(ex, "Application Request: unhandled exception for request {Name}", requestName);

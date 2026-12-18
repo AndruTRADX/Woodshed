@@ -25,7 +25,6 @@ public static class InfrastructureServiceRegistration
             options.UseSqlServer(connectionString);
         });
 
-
         services.AddHttpContextAccessor();
 
         services.AddScoped(typeof(IAsyncRepository<>), typeof(RepositoryBase<>));
@@ -42,6 +41,7 @@ public static class InfrastructureServiceRegistration
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IUserAccountService, UserAccountService>();
         services.AddScoped<IUserAccessor, UserAccessor>();
+        services.AddScoped<HubUserContext>();
 
         // Caching
         services.AddMemoryCache();

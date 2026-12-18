@@ -13,7 +13,7 @@ public class DeletePostCommandHandler(IUnitOfWork unitOfWork, IUserAccessor user
     {
         var userId = userAccessor.GetUserId();
 
-        var data = await unitOfWork.Repository<Post>().GetFirstAsync(x => x.Id == request.Id)
+        var data = await unitOfWork.Repository<Post>().GetFirstAsync(predicate: x => x.Id == request.Id, enableTracking: true, cancellationToken: cancellationToken)
             ?? throw new NotFoundException(nameof(Post), request.Id);
 
         data.PrepareDelete(userId);

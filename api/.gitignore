@@ -497,7 +497,6 @@ healthchecksdb
 
 # Backup folder for Package Reference Convert tool in Visual Studio 2017
 MigrationBackup/
-Migrations/
 
 # Ionide (cross platform F# VS Code tools) working folder
 .ionide/
@@ -529,7 +528,6 @@ FodyWeavers.xsd
 # .NET Core build folders
 bin/
 obj/
-Woodshed.Infrastructure/Migrations
 
 # Common node modules locations
 /node_modules

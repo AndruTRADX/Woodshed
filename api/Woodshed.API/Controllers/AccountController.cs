@@ -28,64 +28,64 @@ public class AccountController : BaseApiController
     [HttpGet("{userId}")]
     public async Task<ActionResult<ApiResponse<UserAccountResponse>>> GetById(string userId)
     {
-        return await Mediator.Send(new GetAccountByIdQuery { UserId = userId });
+        return await Send(new GetAccountByIdQuery { UserId = userId });
     }
 
     [HttpPut]
     public async Task<ActionResult<ApiResponse<UserAccountResponse>>> EditAccount([FromBody] EditAccountRequest request)
     {
-        return await Mediator.Send(new EditAccountAction { Request = request });
+        return await Send(new EditAccountAction { Request = request });
     }
 
     [HttpPost("photos")]
     [EnableRateLimiting(RateLimitPolicies.Uploads)]
     public async Task<ActionResult<ApiResponse<PhotoResponse>>> AddPhoto([FromForm] AddPhotoRequest request)
     {
-        return await Mediator.Send(new AddPhotoAccountAction { Request = request });
+        return await Send(new AddPhotoAccountAction { Request = request });
     }
 
     [HttpDelete("photos/{photoId}")]
     public async Task<ActionResult<ApiResponse<Unit>>> RemovePhoto(string photoId)
     {
-        return await Mediator.Send(new RemovePhotoAccountAction { PhotoId = photoId });
+        return await Send(new RemovePhotoAccountAction { PhotoId = photoId });
     }
 
     [HttpPut("photos/{photoId}/main")]
     public async Task<ActionResult<ApiResponse<Unit>>> SetMainPhoto(string photoId)
     {
-        return await Mediator.Send(new SetMainPhotoAccountAction { PhotoId = photoId });
+        return await Send(new SetMainPhotoAccountAction { PhotoId = photoId });
     }
 
     [HttpGet("{userId}/photos")]
     public async Task<ActionResult<ApiResponse<PagedResponse<PhotoResponse>>>> GetPagedPhotos(string userId, [FromQuery] GetPagedAccountPhotosQuery query)
     {
         query.UserId = userId;
-        return await Mediator.Send(query);
+        return await Send(query);
     }
 
     [HttpPost("{userId}/follow")]
     public async Task<ActionResult<ApiResponse<Unit>>> Follow(string userId)
     {
-        return await Mediator.Send(new FollowAccountAction { TargetUserId = userId });
+        return await Send(new FollowAccountAction { TargetUserId = userId });
     }
 
     [HttpDelete("{userId}/follow")]
     public async Task<ActionResult<ApiResponse<Unit>>> Unfollow(string userId)
     {
-        return await Mediator.Send(new UnfollowAccountAction { TargetUserId = userId });
+        return await Send(new UnfollowAccountAction { TargetUserId = userId });
     }
 
     [HttpGet("{userId}/followers")]
     public async Task<ActionResult<ApiResponse<PagedResponse<FollowerResponse>>>> GetPagedFollowers(string userId, [FromQuery] GetPagedFollowersQuery query)
     {
         query.UserId = userId;
-        return await Mediator.Send(query);
+        return await Send(query);
     }
 
     [HttpGet("{userId}/following")]
     public async Task<ActionResult<ApiResponse<PagedResponse<FolloweeResponse>>>> GetPagedFollowing(string userId, [FromQuery] GetPagedFollowingQuery query)
     {
         query.UserId = userId;
-        return await Mediator.Send(query);
+        return await Send(query);
     }
 }

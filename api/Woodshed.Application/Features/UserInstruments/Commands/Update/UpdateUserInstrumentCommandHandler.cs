@@ -16,16 +16,13 @@ public class UpdateUserInstrumentCommandHandler(IUnitOfWork unitOfWork, IUserAcc
         var userId = userAccessor.GetUserId();
 
         var response = await unitOfWork.Repository<UserInstrument>().GetFirstAsync
-            (x => x.UserId.Equals(userId) && x.InstrumentId.Equals(request.InstrumentId))
+            (predicate: x => x.UserId.Equals(userId) && x.InstrumentId.Equals(request.InstrumentId), enableTracking: true, cancellationToken: cancellationToken)
             ?? throw new NotFoundException(nameof(UserInstrument), $"{request.InstrumentId}");
 
         var data = mapper.Map(request.Request, response);
 
         unitOfWork.Repository<UserInstrument>().UpdateEntity(data);
-        var rows = await unitOfWork.SaveChangesAsync(cancellationToken);
-
-        if (rows <= 0)
-            throw new ApplicationException("The instrument of the user could not be updated");
+        await unitOfWork.SaveChangesAsync(cancellationToken);
 
         cache.Remove(CacheKeys.UserInstrument(userId));
 

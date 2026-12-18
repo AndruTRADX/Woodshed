@@ -15,11 +15,10 @@ public class DeletePostLikeCommandHandler(IUnitOfWork unitOfWork, IUserAccessor 
 
         var like = await unitOfWork.Repository<PostLike>().GetFirstAsync(
             predicate: x => x.UserId == userId && x.PostId == request.PostId,
-            enableTracking: true
+            enableTracking: true,
+            cancellationToken: cancellationToken
         )
             ?? throw new NotFoundException(nameof(PostLike), request.PostId);
-
-        like.EnsureOwnedBy(userId);
 
         unitOfWork.Repository<PostLike>().DeleteEntity(like);
         await unitOfWork.SaveChangesAsync(cancellationToken);

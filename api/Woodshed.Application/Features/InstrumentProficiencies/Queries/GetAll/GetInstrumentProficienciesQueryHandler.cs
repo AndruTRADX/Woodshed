@@ -14,13 +14,12 @@ public class GetInstrumentProficienciesQueryHandler(IUnitOfWork unitOfWork, IMap
     {
         var proficiencies = await cacheService.GetOrCreateAsync<IReadOnlyList<InstrumentProficiencyResponse>>(
             CacheKeys.InstrumentProficiency,
-            async _ =>
+            async ct =>
             {
-                var entities = await unitOfWork.Repository<InstrumentProficiency>().GetAsync(orderBy: x => x.OrderBy(x => x.Order));
+                var entities = await unitOfWork.Repository<InstrumentProficiency>().GetAsync(orderBy: x => x.OrderBy(x => x.Order), cancellationToken: ct);
 
                 return mapper.Map<List<InstrumentProficiencyResponse>>(entities);
             },
-            group: CacheKeys.InstrumentProficiencyGroup,
             cancellationToken: cancellationToken
         );
 

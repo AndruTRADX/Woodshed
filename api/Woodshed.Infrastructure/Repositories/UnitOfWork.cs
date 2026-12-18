@@ -9,7 +9,7 @@ public class UnitOfWork(AppDbContext context) : IUnitOfWork
     private readonly AppDbContext _context = context;
     private readonly Dictionary<Type, object> _repositories = [];
 
-    public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    public async Task<int> SaveChangesAsync(CancellationToken cancellationToken)
     {
         return await _context.SaveChangesAsync(cancellationToken);
     }
@@ -25,19 +25,5 @@ public class UnitOfWork(AppDbContext context) : IUnitOfWork
         }
 
         return (IAsyncRepository<TEntity>)repository;
-    }
-
-    public void Dispose()
-    {
-        Dispose(true);
-        GC.SuppressFinalize(this);
-    }
-
-    protected virtual void Dispose(bool disposing)
-    {
-        if (disposing)
-        {
-            _context.Dispose();
-        }
     }
 }

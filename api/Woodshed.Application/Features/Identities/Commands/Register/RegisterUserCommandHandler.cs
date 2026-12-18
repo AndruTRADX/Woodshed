@@ -8,7 +8,7 @@ public class RegisterUserCommandHandler(IAuthService authService) : IRequestHand
 {
     public async Task<ApiResponse<Guid>> Handle(RegisterUserCommand request, CancellationToken cancellationToken)
     {
-        var response = await authService.RegisterUserAsync(request.Account);
+        var response = await authService.RegisterUserAsync(request.Account, cancellationToken);
 
         return new ApiResponse<Guid>(response.UserId);
     }

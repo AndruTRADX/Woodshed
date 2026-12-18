@@ -1,4 +1,3 @@
-using System;
 using AutoMapper;
 using MediatR;
 using Woodshed.Application.Contracts.Identity;
@@ -15,7 +14,7 @@ public class UpdatePostCommandHandler(IUnitOfWork unitOfWork, IUserAccessor user
     {
         var userId = userAccessor.GetUserId();
 
-        var response = await unitOfWork.Repository<Post>().GetFirstAsync(x => x.Id == request.Id)
+        var response = await unitOfWork.Repository<Post>().GetFirstAsync(predicate: x => x.Id == request.Id, enableTracking: true, cancellationToken: cancellationToken)
             ?? throw new NotFoundException(nameof(Post), request.Id);
 
         response.PrepareUpdate(userId);

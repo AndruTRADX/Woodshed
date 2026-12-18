@@ -14,19 +14,19 @@ public class ApplicationUser : IdentityUser
 
     [Column("name")]
     [MaxLength(155)]
-    public string? Name { get; set; } = string.Empty;
+    public string Name { get; set; } = string.Empty;
 
-    [Column("Last_name")]
+    [Column("last_name")]
     [MaxLength(155)]
-    public string? LastName { get; set; } = string.Empty;
+    public string LastName { get; set; } = string.Empty;
 
     [Column("biography")]
     [MaxLength(1024)]
-    public string? Biography { get; set; } = string.Empty;
+    public string Biography { get; set; } = string.Empty;
 
     [Column("image_url")]
     [MaxLength(512)]
-    public string? ImageUrl { get; set; } = string.Empty;
+    public string ImageUrl { get; set; } = string.Empty;
 
     [Column("created_at")]
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
@@ -42,9 +42,9 @@ public class ApplicationUser : IdentityUser
     public void EditAccount(string nickName, string? name, string? lastName, string? biography)
     {
         NickName = nickName;
-        Name = name;
-        LastName = lastName;
-        Biography = biography;
+        Name = name ?? string.Empty;
+        LastName = lastName ?? string.Empty;
+        Biography = biography ?? string.Empty;
     }
 
     public Photo AddPhoto(string url, string publicId)

@@ -20,7 +20,7 @@ public class GetPagedPostQueryHandler(IUnitOfWork unitOfWork, IUserAccessor user
             .GetAllWithSpec<PostResponse>(spec, mapper.ConfigurationProvider, cancellationToken, new { currentUserId });
 
         var specCount = new PostCountSpecification(request, currentUserId);
-        var totalCount = await unitOfWork.Repository<Post>().CountAsync(specCount);
+        var totalCount = await unitOfWork.Repository<Post>().CountAsync(specCount, cancellationToken);
 
         var totalPages = Convert.ToInt32(Math.Ceiling(Convert.ToDecimal(totalCount) / Convert.ToDecimal(request.PageSize)));
 

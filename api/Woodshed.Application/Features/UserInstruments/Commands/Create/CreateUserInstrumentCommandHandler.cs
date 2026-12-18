@@ -15,10 +15,10 @@ public class CreateUserInstrumentCommandHandler(IUnitOfWork unitOfWork, IMapper 
     {
         var userId = userAccessor.GetUserId();
 
-        _ = await unitOfWork.Repository<Instrument>().GetFirstAsync(x => x.Id == request.Request.InstrumentId)
+        _ = await unitOfWork.Repository<Instrument>().GetFirstAsync(predicate: x => x.Id == request.Request.InstrumentId, cancellationToken: cancellationToken)
             ?? throw new NotFoundException(nameof(Instrument), request.Request.InstrumentId);
         
-        _ = await unitOfWork.Repository<InstrumentProficiency>().GetFirstAsync(x => x.Code == request.Request.ProficiencyId)
+        _ = await unitOfWork.Repository<InstrumentProficiency>().GetFirstAsync(predicate: x => x.Code == request.Request.ProficiencyId, cancellationToken: cancellationToken)
             ?? throw new NotFoundException(nameof(InstrumentProficiency), request.Request.ProficiencyId);
 
         var data = mapper.Map<UserInstrument>(request.Request);
@@ -26,10 +26,7 @@ public class CreateUserInstrumentCommandHandler(IUnitOfWork unitOfWork, IMapper 
 
         unitOfWork.Repository<UserInstrument>().AddEntity(data);
 
-        var rows = await unitOfWork.SaveChangesAsync(cancellationToken);
-
-        if (rows <= 0)
-            throw new ApplicationException("The instrument could not be added to the user");
+        await unitOfWork.SaveChangesAsync(cancellationToken);
 
         cache.Remove(CacheKeys.UserInstrument(userId));
 

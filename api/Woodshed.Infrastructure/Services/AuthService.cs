@@ -10,14 +10,14 @@ namespace Woodshed.Infrastructure.Services;
 
 public class AuthService(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager) : IAuthService
 {
-    public async Task<RegisterUserResponse> RegisterUserAsync(RegisterUserRequest request)
+    public async Task<RegisterUserResponse> RegisterUserAsync(RegisterUserRequest request, CancellationToken cancellationToken)
     {
         var existingEmail = await userManager.FindByEmailAsync(request.Email);
 
         if (existingEmail is not null) throw new BadRequestException($"User with email \"{request.Email}\" already exists");
 
         var existingNickName = await userManager.Users
-            .FirstOrDefaultAsync(u => u.NickName == request.NickName);
+            .FirstOrDefaultAsync(u => u.NickName == request.NickName, cancellationToken);
 
         if (existingNickName is not null) throw new BadRequestException($"Nickname \"{request.NickName}\" is already taken");
 
@@ -26,9 +26,9 @@ public class AuthService(UserManager<ApplicationUser> userManager, SignInManager
             Email = request.Email,
             UserName = request.Email,
             NickName = request.NickName,
-            Name = request.Name,
-            LastName = request.LastName,
-            Biography = request.Biography,
+            Name = request.Name ?? string.Empty,
+            LastName = request.LastName ?? string.Empty,
+            Biography = request.Biography ?? string.Empty,
         };
 
         var createResult = await userManager.CreateAsync(user, request.Password);

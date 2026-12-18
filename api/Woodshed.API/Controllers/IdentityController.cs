@@ -16,19 +16,19 @@ public class IdentityController : BaseApiController
     [HttpGet("my-account")]
     public async Task<ActionResult<ApiResponse<UserResponse?>>> GetAccount()
     {
-        return await Mediator.Send(new GetAccountQuery());
+        return await Send(new GetAccountQuery());
     }
 
     [HttpPost("register")]
     [EnableRateLimiting(RateLimitPolicies.Auth)]
     public async Task<ActionResult<ApiResponse<Guid>>> RegisterUser(RegisterUserRequest account)
     {
-        return await Mediator.Send(new RegisterUserCommand { Account = account });
+        return await Send(new RegisterUserCommand { Account = account });
     }
 
     [HttpPost("sign-out")]
     public new async Task<ActionResult<ApiResponse<Unit>>> SignOut()
     {
-        return await Mediator.Send(new SignOutUserCommand());
+        return await Send(new SignOutUserCommand());
     }
 }

@@ -5,6 +5,9 @@ namespace Woodshed.Application.Specifications;
 
 public class BaseSpecification<T> : ISpecification<T>
 {
+    private const string SortCreatedAt = "createdAt";
+    private const string SortCreatedAtDesc = "createdAtDesc";
+
     public BaseSpecification(Expression<Func<T, bool>> criteria)
     {
         Criteria = criteria;
@@ -40,6 +43,26 @@ public class BaseSpecification<T> : ISpecification<T>
     protected void AddOrderByDescending(Expression<Func<T, object>> orderByExpression)
     {
         OrderByDescending = orderByExpression;
+    }
+
+    protected void ApplyDateSort(string? sort, Expression<Func<T, object>> dateKey, bool newestFirstByDefault)
+    {
+        var newestFirst = newestFirstByDefault;
+
+        if (string.Equals(sort, SortCreatedAt, StringComparison.OrdinalIgnoreCase))
+            newestFirst = false;
+        else if (string.Equals(sort, SortCreatedAtDesc, StringComparison.OrdinalIgnoreCase))
+            newestFirst = true;
+
+        if (newestFirst)
+            AddOrderByDescending(dateKey);
+        else
+            AddOrderBy(dateKey);
+    }
+
+    protected void ApplyPaging(SpecificationParams specParams)
+    {
+        ApplyPaging(specParams.PageSize * (specParams.PageIndex - 1), specParams.PageSize);
     }
 
     protected void ApplyPaging(int skip, int take)

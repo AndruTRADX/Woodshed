@@ -14,10 +14,6 @@ public abstract class SpecificationParamsValidator<T> : AbstractValidator<T> whe
             .InclusiveBetween(1, 50)
             .WithMessage("PageSize must be between 1 and 50");
 
-        RuleFor(x => x.Search)
-            .MaximumLength(1000)
-            .WithMessage("Search must not exceed 1000 characters");
-
         RuleFor(x => x.Sort)
             .MaximumLength(126)
             .WithMessage("Sort must not exceed 126 characters");

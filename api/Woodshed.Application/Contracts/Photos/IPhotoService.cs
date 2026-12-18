@@ -5,6 +5,6 @@ namespace Woodshed.Application.Contracts.Photos;
 
 public interface IPhotoService
 {
-    Task<PhotoUploadResults?> UploadPhoto(IFormFile file);
+    Task<PhotoUploadResults?> UploadPhoto(IFormFile file, CancellationToken cancellationToken);
     Task<string> DeletePhoto(string publicId);
 }

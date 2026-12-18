@@ -1,36 +1,19 @@
+using System.Linq.Expressions;
 using Woodshed.Domain;
 
 namespace Woodshed.Application.Specifications.PostLikes;
 
 public class PostLikeSpecification : BaseSpecification<PostLike>
 {
-    public PostLikeSpecification(PostLikeSpecificationParams specParams, string postId) : base(
-        x =>
-            x.PostId.Equals(postId)
-    )
+    public PostLikeSpecification(PostLikeSpecificationParams specParams, string postId) : base(BuildCriteria(postId))
     {
-        ApplyPaging(specParams.PageSize * (specParams.PageIndex - 1), specParams.PageSize);
+        ApplyPaging(specParams);
 
-        AddInclude(x => x.User);
+        ApplyDateSort(specParams.Sort, p => p.CreatedAt, newestFirstByDefault: true);
+    }
 
-        if (!string.IsNullOrWhiteSpace(specParams.Sort))
-        {
-            switch (specParams.Sort)
-            {
-                case "createdAt":
-                    AddOrderBy(p => p.CreatedAt);
-                    break;
-                case "CreatedAtDesc":
-                    AddOrderByDescending(p => p.CreatedAt);
-                    break;
-                default:
-                    AddOrderBy(p => p.CreatedAt);
-                    break;
-            }
-        } 
-        else
-        {
-            AddOrderBy(p => p.CreatedAt);
-        }
+    public static Expression<Func<PostLike, bool>> BuildCriteria(string postId)
+    {
+        return x => x.PostId.Equals(postId);
     }
 }

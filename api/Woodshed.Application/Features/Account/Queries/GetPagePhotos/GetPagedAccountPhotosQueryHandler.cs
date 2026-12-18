@@ -13,10 +13,10 @@ public class GetPagedAccountPhotosQueryHandler(IMapper mapper, IUnitOfWork unitO
     public async Task<ApiResponse<PagedResponse<PhotoResponse>>> Handle(GetPagedAccountPhotosQuery request, CancellationToken cancellationToken)
     {
         var spec = new PhotoSpecification(request);
-        var response = await unitOfWork.Repository<Photo>().GetAllWithSpec(spec);
+        var response = await unitOfWork.Repository<Photo>().GetAllWithSpec(spec, cancellationToken);
 
         var specCount = new PhotoCountSpecification(request);
-        var totalCount = await unitOfWork.Repository<Photo>().CountAsync(specCount);
+        var totalCount = await unitOfWork.Repository<Photo>().CountAsync(specCount, cancellationToken);
 
         var totalPages = Convert.ToInt32(Math.Ceiling(Convert.ToDecimal(totalCount) / Convert.ToDecimal(request.PageSize)));
 

@@ -1,37 +1,21 @@
+using System.Linq.Expressions;
 using Woodshed.Domain;
 
 namespace Woodshed.Application.Specifications.PostComments;
 
 public class PostCommentSpecification : BaseSpecification<PostComment>
 {
-    public PostCommentSpecification(PostCommentSpecificationParams specParams, string postId) : base(
-        x =>
-            x.PostId.Equals(postId) &&
-            (string.IsNullOrWhiteSpace(specParams.UserId) || x.UserId.Equals(specParams.UserId))
-    )
+    public PostCommentSpecification(PostCommentSpecificationParams specParams, string postId) : base(BuildCriteria(specParams, postId))
     {
-        ApplyPaging(specParams.PageSize * (specParams.PageIndex - 1), specParams.PageSize);
+        ApplyPaging(specParams);
 
-        AddInclude(x => x.User);
+        ApplyDateSort(specParams.Sort, p => p.CreatedAt, newestFirstByDefault: false);
+    }
 
-        if (!string.IsNullOrWhiteSpace(specParams.Sort))
-        {
-            switch (specParams.Sort)
-            {
-                case "createdAt":
-                    AddOrderBy(p => p.CreatedAt);
-                    break;
-                case "CreatedAtDesc":
-                    AddOrderByDescending(p => p.CreatedAt);
-                    break;
-                default:
-                    AddOrderBy(p => p.CreatedAt);
-                    break;
-            }
-        } 
-        else
-        {
-            AddOrderBy(p => p.CreatedAt);
-        }
+    public static Expression<Func<PostComment, bool>> BuildCriteria(PostCommentSpecificationParams specParams, string postId)
+    {
+        return x =>
+            x.PostId.Equals(postId)
+            && (string.IsNullOrWhiteSpace(specParams.UserId) || x.UserId.Equals(specParams.UserId));
     }
 }

@@ -8,14 +8,9 @@ public static class CacheKeys
 {
     // Instruments
     public const string Instruments = "instruments";
-    public const string InstrumentsGroup = "instruments";
     public static string Instrument(string id) => $"instruments:{id}";
 
     public const string InstrumentProficiency = "InstrumentProficiency";
-    public const string InstrumentProficiencyGroup = "InstrumentProficiency";
 
     public static string UserInstrument(string userId) => $"instrumentsUser:{userId}";
-    public const string UserInstrumentGroup = "instrumentsUser";
-    public static string UserInstrument(string userId, string instrumentId) => $"instrumentsUser:{userId}:{instrumentId}";
-    
 }

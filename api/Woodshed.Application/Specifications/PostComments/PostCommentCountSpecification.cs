@@ -2,14 +2,6 @@ using Woodshed.Domain;
 
 namespace Woodshed.Application.Specifications.PostComments;
 
-public class PostCommentCountSpecification : BaseSpecification<PostComment>
-{
-    public PostCommentCountSpecification(PostCommentSpecificationParams specParams, string postId) : base(
-        x =>
-            x.PostId.Equals(postId) &&
-            (string.IsNullOrWhiteSpace(specParams.UserId) || x.UserId.Equals(specParams.UserId))
-    )
-    {
-
-    }
-}
+public class PostCommentCountSpecification(PostCommentSpecificationParams specParams, string postId)
+    : BaseSpecification<PostComment>(PostCommentSpecification.BuildCriteria(specParams, postId))
+{ }
