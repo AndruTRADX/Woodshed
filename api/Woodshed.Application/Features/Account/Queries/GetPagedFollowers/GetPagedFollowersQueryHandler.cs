@@ -23,15 +23,6 @@ public class GetPagedFollowersQueryHandler(IMapper mapper, IUnitOfWork unitOfWor
         var specCount = new FollowersCountSpecification(request);
         var totalCount = await unitOfWork.Repository<UserFollower>().CountAsync(specCount, cancellationToken);
 
-        var totalPages = Convert.ToInt32(Math.Ceiling(Convert.ToDecimal(totalCount) / Convert.ToDecimal(request.PageSize)));
-
-        return new ApiResponse<PagedResponse<FollowerResponse>>(new()
-        {
-            Count = totalCount,
-            Data = data,
-            PageCount = totalPages,
-            PageIndex = request.PageIndex,
-            PageSize = request.PageSize,
-        });
+        return new ApiResponse<PagedResponse<FollowerResponse>>(PagedResponse<FollowerResponse>.Create(data, totalCount, request));
     }
 }

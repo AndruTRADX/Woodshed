@@ -23,15 +23,6 @@ public class GetPagedPostLikeQueryHandler(IUnitOfWork unitOfWork, IMapper mapper
         var specCount = new PostLikeCountSpecification(request.PostId);
         var totalCount = await unitOfWork.Repository<PostLike>().CountAsync(specCount, cancellationToken);
 
-        var totalPages = Convert.ToInt32(Math.Ceiling(Convert.ToDecimal(totalCount) / Convert.ToDecimal(request.PageSize)));
-
-        return new ApiResponse<PagedResponse<PostLikeResponse>>(new()
-        {
-            Count = totalCount,
-            Data = data,
-            PageCount = totalPages,
-            PageIndex = request.PageIndex,
-            PageSize = request.PageSize,
-        });
+        return new ApiResponse<PagedResponse<PostLikeResponse>>(PagedResponse<PostLikeResponse>.Create(data, totalCount, request));
     }
 }

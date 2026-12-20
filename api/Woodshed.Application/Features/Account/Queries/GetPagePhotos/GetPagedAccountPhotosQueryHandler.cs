@@ -18,17 +18,8 @@ public class GetPagedAccountPhotosQueryHandler(IMapper mapper, IUnitOfWork unitO
         var specCount = new PhotoCountSpecification(request);
         var totalCount = await unitOfWork.Repository<Photo>().CountAsync(specCount, cancellationToken);
 
-        var totalPages = Convert.ToInt32(Math.Ceiling(Convert.ToDecimal(totalCount) / Convert.ToDecimal(request.PageSize)));
-
         var data = mapper.Map<IReadOnlyList<Photo>, IReadOnlyList<PhotoResponse>>(response);
 
-        return new ApiResponse<PagedResponse<PhotoResponse>>(new()
-        {
-            Count = totalCount,
-            Data = data,
-            PageCount = totalPages,
-            PageIndex = request.PageIndex,
-            PageSize = request.PageSize,
-        });
+        return new ApiResponse<PagedResponse<PhotoResponse>>(PagedResponse<PhotoResponse>.Create(data, totalCount, request));
     }
 }

@@ -22,15 +22,6 @@ public class GetPagedPostQueryHandler(IUnitOfWork unitOfWork, IUserAccessor user
         var specCount = new PostCountSpecification(request, currentUserId);
         var totalCount = await unitOfWork.Repository<Post>().CountAsync(specCount, cancellationToken);
 
-        var totalPages = Convert.ToInt32(Math.Ceiling(Convert.ToDecimal(totalCount) / Convert.ToDecimal(request.PageSize)));
-
-        return new ApiResponse<PagedResponse<PostResponse>>(new()
-        {
-            Count = totalCount,
-            Data = data,
-            PageCount = totalPages,
-            PageIndex = request.PageIndex,
-            PageSize = request.PageSize,
-        });
+        return new ApiResponse<PagedResponse<PostResponse>>(PagedResponse<PostResponse>.Create(data, totalCount, request));
     }
 }
