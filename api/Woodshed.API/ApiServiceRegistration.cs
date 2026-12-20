@@ -19,14 +19,8 @@ public static class ApiServiceRegistration
         .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
         services.AddProblemDetails();
-        services.AddExceptionHandler<NotFoundExceptionHandler>();
-        services.AddExceptionHandler<BadRequestExceptionHandler>();
-        services.AddExceptionHandler<UnauthorizedExceptionHandler>();
-        services.AddExceptionHandler<ForbiddenExceptionHandler>();
-        services.AddExceptionHandler<UnprocessableContentHandler>();
-        services.AddExceptionHandler<DbUpdateExceptionHandler>();
+        services.AddExceptionHandler<KnownExceptionHandler>();
         services.AddExceptionHandler<ValidationExceptionHandler>();
-
         services.AddExceptionHandler<GlobalExceptionHandler>();
 
         services.AddSingleton<IAuthorizationMiddlewareResultHandler, UnauthorizedMiddleware>();
