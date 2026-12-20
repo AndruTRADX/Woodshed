@@ -12,16 +12,16 @@ public class RepositoryBase<T>(AppDbContext dbContext) : IAsyncRepository<T> whe
 {
     protected readonly AppDbContext _dbContext = dbContext;
 
-    public async Task<IReadOnlyList<T>> GetAllAsync(CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<T>> GetAllAsync(CancellationToken cancellationToken = default)
     {
         return await _dbContext.Set<T>().AsNoTracking().ToListAsync(cancellationToken);
     }
 
     public async Task<IReadOnlyList<T>> GetAsync(
-        CancellationToken cancellationToken,
         Expression<Func<T, bool>>? predicate = null,
         Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
-        bool enableTracking = false)
+        bool enableTracking = false,
+        CancellationToken cancellationToken = default)
     {
         return await BuildQuery(_dbContext.Set<T>(), predicate, orderBy, enableTracking)
             .ToListAsync(cancellationToken);
@@ -29,10 +29,10 @@ public class RepositoryBase<T>(AppDbContext dbContext) : IAsyncRepository<T> whe
 
     public async Task<IReadOnlyList<T>> GetAsync(
         List<string> includeStrings,
-        CancellationToken cancellationToken,
         Expression<Func<T, bool>>? predicate = null,
         Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
-        bool enableTracking = false)
+        bool enableTracking = false,
+        CancellationToken cancellationToken = default)
     {
         return await BuildQuery(WithIncludes(includeStrings), predicate, orderBy, enableTracking)
             .ToListAsync(cancellationToken);
@@ -40,20 +40,20 @@ public class RepositoryBase<T>(AppDbContext dbContext) : IAsyncRepository<T> whe
 
     public async Task<IReadOnlyList<T>> GetAsync(
         List<Expression<Func<T, object>>> includes,
-        CancellationToken cancellationToken,
         Expression<Func<T, bool>>? predicate = null,
         Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
-        bool enableTracking = false)
+        bool enableTracking = false,
+        CancellationToken cancellationToken = default)
     {
         return await BuildQuery(WithIncludes(includes), predicate, orderBy, enableTracking)
             .ToListAsync(cancellationToken);
     }
 
     public async Task<T?> GetFirstAsync(
-        CancellationToken cancellationToken,
         Expression<Func<T, bool>>? predicate = null,
         Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
-        bool enableTracking = false)
+        bool enableTracking = false,
+        CancellationToken cancellationToken = default)
     {
         return await BuildQuery(_dbContext.Set<T>(), predicate, orderBy, enableTracking)
             .FirstOrDefaultAsync(cancellationToken);
@@ -61,10 +61,10 @@ public class RepositoryBase<T>(AppDbContext dbContext) : IAsyncRepository<T> whe
 
     public async Task<T?> GetFirstAsync(
         List<string> includeStrings,
-        CancellationToken cancellationToken,
         Expression<Func<T, bool>>? predicate = null,
         Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
-        bool enableTracking = false)
+        bool enableTracking = false,
+        CancellationToken cancellationToken = default)
     {
         return await BuildQuery(WithIncludes(includeStrings), predicate, orderBy, enableTracking)
             .FirstOrDefaultAsync(cancellationToken);
@@ -72,10 +72,10 @@ public class RepositoryBase<T>(AppDbContext dbContext) : IAsyncRepository<T> whe
 
     public async Task<T?> GetFirstAsync(
         List<Expression<Func<T, object>>> includes,
-        CancellationToken cancellationToken,
         Expression<Func<T, bool>>? predicate = null,
         Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
-        bool enableTracking = false)
+        bool enableTracking = false,
+        CancellationToken cancellationToken = default)
     {
         return await BuildQuery(WithIncludes(includes), predicate, orderBy, enableTracking)
             .FirstOrDefaultAsync(cancellationToken);
@@ -84,7 +84,7 @@ public class RepositoryBase<T>(AppDbContext dbContext) : IAsyncRepository<T> whe
     public async Task<TResult?> GetFirstAsync<TResult>(
         Expression<Func<T, bool>> predicate,
         Func<IQueryable<T>, IQueryable<TResult>> projection,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken = default)
     {
         return await projection(_dbContext.Set<T>().Where(predicate))
             .FirstOrDefaultAsync(cancellationToken);
@@ -105,23 +105,23 @@ public class RepositoryBase<T>(AppDbContext dbContext) : IAsyncRepository<T> whe
         _dbContext.Set<T>().Remove(entity);
     }
 
-    public async Task<T?> GetByIdWithSpec(ISpecification<T> specification, CancellationToken cancellationToken)
+    public async Task<T?> GetByIdWithSpec(ISpecification<T> specification, CancellationToken cancellationToken = default)
     {
         return await ApplySpecification(specification).FirstOrDefaultAsync(cancellationToken);
     }
 
-    public async Task<IReadOnlyList<T>> GetAllWithSpec(ISpecification<T> specification, CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<T>> GetAllWithSpec(ISpecification<T> specification, CancellationToken cancellationToken = default)
     {
         return await ApplySpecification(specification).ToListAsync(cancellationToken);
     }
 
-    public async Task<IReadOnlyList<TResult>> GetAllWithSpec<TResult>(ISpecification<T> specification, Func<IQueryable<T>, IQueryable<TResult>> projection, CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<TResult>> GetAllWithSpec<TResult>(ISpecification<T> specification, Func<IQueryable<T>, IQueryable<TResult>> projection, CancellationToken cancellationToken = default)
     {
         return await projection(ApplySpecification(specification))
             .ToListAsync(cancellationToken);
     }
 
-    public async Task<int> CountAsync(ISpecification<T> specification, CancellationToken cancellationToken)
+    public async Task<int> CountAsync(ISpecification<T> specification, CancellationToken cancellationToken = default)
     {
         return await ApplySpecification(specification).CountAsync(cancellationToken);
     }

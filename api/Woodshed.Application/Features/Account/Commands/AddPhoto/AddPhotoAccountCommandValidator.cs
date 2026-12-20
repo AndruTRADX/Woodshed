@@ -2,6 +2,7 @@ using FluentValidation;
 using Woodshed.Application.Constants.Limits;
 using Woodshed.Application.Contracts.Photos;
 using Woodshed.Application.Models.Files;
+using Woodshed.Application.Models.Photos;
 
 namespace Woodshed.Application.Features.Account.Commands.AddPhoto;
 
@@ -36,17 +37,20 @@ public class AddPhotoAccountCommandValidator : AbstractValidator<AddPhotoAccount
                 .WithMessage("Kind of content not allowed.");
 
             RuleFor(x => x.File!)
-                .Must(IsValidImage)
-                .WithMessage("File is not an image or is corrupted.");
+                .Cascade(CascadeMode.Stop)
+                .Must(file => GetDimensions(file) is not null)
+                .WithMessage("File is not an image or is corrupted.")
+                .Must(file => GetDimensions(file) is { } dimensions
+                    && dimensions.Width <= UploadLimits.MaxPhotoDimensionPx
+                    && dimensions.Height <= UploadLimits.MaxPhotoDimensionPx)
+                .WithMessage($"Image must not exceed {UploadLimits.MaxPhotoDimensionPx} x {UploadLimits.MaxPhotoDimensionPx} pixels.");
         });
     }
 
-    private bool IsValidImage(FileUpload file)
+    private ImageDimensions? GetDimensions(FileUpload file)
     {
         using var stream = file.OpenReadStream();
 
-        return _imageInspector.GetDimensions(stream) is { Width: > 0, Height: > 0 } dimensions
-            && dimensions.Width <= UploadLimits.MaxPhotoDimensionPx
-            && dimensions.Height <= UploadLimits.MaxPhotoDimensionPx;
+        return _imageInspector.GetDimensions(stream) is { Width: > 0, Height: > 0 } dimensions ? dimensions : null;
     }
 }

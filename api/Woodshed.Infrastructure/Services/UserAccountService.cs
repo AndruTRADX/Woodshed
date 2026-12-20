@@ -6,7 +6,7 @@ using Woodshed.Application.Contracts.Identity;
 using Woodshed.Application.Contracts.Persistence;
 using Woodshed.Application.Exceptions;
 using Woodshed.Application.Mappings;
-using Woodshed.Application.Models.Response.Identity;
+using Woodshed.Application.Models.Response.Account;
 using Woodshed.Domain;
 using Woodshed.Domain.Identity;
 
@@ -14,7 +14,7 @@ namespace Woodshed.Infrastructure.Services;
 
 public class UserAccountService(UserManager<ApplicationUser> userManager, IUnitOfWork unitOfWork, IMapper mapper) : IUserAccountService
 {
-    public async Task<UserAccountResponse> GetUserAccount(string userId, string? currentUserId, CancellationToken cancellationToken)
+    public async Task<UserAccountResponse> GetUserAccount(string userId, string? currentUserId, CancellationToken cancellationToken = default)
     {
         return await userManager.Users
             .Where(u => u.Id == userId)
@@ -26,7 +26,7 @@ public class UserAccountService(UserManager<ApplicationUser> userManager, IUnitO
     public async Task<UserAccountResponse> EditAccountAsync(
     string userId,
     string nickName, string? name, string? lastName, string? biography,
-    CancellationToken cancellationToken)
+    CancellationToken cancellationToken = default)
     {
         var user = await userManager.FindByIdAsync(userId)
             ?? throw new UnauthorizedException();
@@ -49,7 +49,7 @@ public class UserAccountService(UserManager<ApplicationUser> userManager, IUnitO
         return await GetUserAccount(userId, userId, cancellationToken);
     }
 
-    public async Task<Photo> AddPhotoAsync(string userId, string url, string publicId, CancellationToken cancellationToken)
+    public async Task<Photo> AddPhotoAsync(string userId, string url, string publicId, CancellationToken cancellationToken = default)
     {
         var user = await userManager.FindByIdAsync(userId)
             ?? throw new UnauthorizedException();
@@ -61,7 +61,7 @@ public class UserAccountService(UserManager<ApplicationUser> userManager, IUnitO
         return photo;
     }
 
-    public async Task<Photo> RemovePhotoAsync(string userId, string photoId, CancellationToken cancellationToken)
+    public async Task<Photo> RemovePhotoAsync(string userId, string photoId, CancellationToken cancellationToken = default)
     {
         var user = await userManager.Users.Include(u => u.Photos).FirstOrDefaultAsync(x => x.Id == userId, cancellationToken: cancellationToken)
             ?? throw new UnauthorizedException();
@@ -73,7 +73,7 @@ public class UserAccountService(UserManager<ApplicationUser> userManager, IUnitO
         return photo;
     }
 
-    public async Task SetMainPhotoAsync(string userId, string photoId, CancellationToken cancellationToken)
+    public async Task SetMainPhotoAsync(string userId, string photoId, CancellationToken cancellationToken = default)
     {
         var user = await userManager.Users.Include(u => u.Photos).FirstOrDefaultAsync(x => x.Id == userId, cancellationToken: cancellationToken)
             ?? throw new UnauthorizedException();
@@ -83,7 +83,7 @@ public class UserAccountService(UserManager<ApplicationUser> userManager, IUnitO
         await unitOfWork.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task FollowAsync(string userId, string targetUserId, CancellationToken cancellationToken)
+    public async Task FollowAsync(string userId, string targetUserId, CancellationToken cancellationToken = default)
     {
         var user = await userManager.Users.Include(u => u.Following).FirstOrDefaultAsync(x => x.Id == userId, cancellationToken: cancellationToken)
             ?? throw new UnauthorizedException();
@@ -96,7 +96,7 @@ public class UserAccountService(UserManager<ApplicationUser> userManager, IUnitO
         await unitOfWork.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task UnfollowAsync(string userId, string targetUserId, CancellationToken cancellationToken)
+    public async Task UnfollowAsync(string userId, string targetUserId, CancellationToken cancellationToken = default)
     {
         var user = await userManager.Users.Include(u => u.Following).FirstOrDefaultAsync(x => x.Id == userId, cancellationToken: cancellationToken)
             ?? throw new UnauthorizedException();

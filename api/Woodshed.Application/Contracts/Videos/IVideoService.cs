@@ -5,6 +5,6 @@ namespace Woodshed.Application.Contracts.Videos;
 
 public interface IVideoService
 {
-    Task<VideoUploadResults?> UploadVideo(FileUpload file, CancellationToken cancellationToken);
+    Task<VideoUploadResults?> UploadVideo(FileUpload file, CancellationToken cancellationToken = default);
     Task<string> DeleteVideo(string publicId);
 }

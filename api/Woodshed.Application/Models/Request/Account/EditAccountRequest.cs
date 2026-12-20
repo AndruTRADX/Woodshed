@@ -1,4 +1,4 @@
-namespace Woodshed.Application.Models.Request.Identity;
+namespace Woodshed.Application.Models.Request.Account;
 
 public class EditAccountRequest
 {

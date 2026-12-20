@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.SignalR;
 using Woodshed.Infrastructure.Security;
 
-namespace Woodshed.API.SignalR;
+namespace Woodshed.API.Hubs.Filters;
 
 public sealed class HubUserContextFilter : IHubFilter
 {

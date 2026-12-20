@@ -1,4 +1,4 @@
-using Woodshed.Application.Models.Response.Identity;
+using Woodshed.Application.Models.Response.Account;
 
 namespace Woodshed.Application.Models.Response.PostLikes;
 

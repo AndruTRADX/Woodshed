@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Identity;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using Woodshed.Domain.Common;
 using Woodshed.Domain.Constraints;
+using Woodshed.Domain.Exceptions;
 
 namespace Woodshed.Domain.Identity;
 

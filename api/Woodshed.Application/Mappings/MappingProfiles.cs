@@ -1,5 +1,5 @@
 using AutoMapper;
-using Woodshed.Application.Models.Response.Follow;
+using Woodshed.Application.Models.Response.Account;
 using Woodshed.Application.Models.Response.Identity;
 using Woodshed.Application.Models.Response.InstrumentProficiencies;
 using Woodshed.Application.Models.Response.Instruments;

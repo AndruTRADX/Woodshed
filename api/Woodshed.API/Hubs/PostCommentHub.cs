@@ -1,6 +1,7 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.SignalR;
+using Woodshed.API.Hubs.Clients;
 using Woodshed.Application.Exceptions;
 using Woodshed.Application.Features.PostComments.Commands.Create;
 using Woodshed.Application.Features.PostComments.Commands.Delete;
@@ -10,13 +11,7 @@ using Woodshed.Application.Models.Request.PostComments;
 using Woodshed.Application.Models.Response.Common;
 using Woodshed.Application.Models.Response.PostComments;
 
-namespace Woodshed.API.SignalR;
-
-public interface ICommentClient
-{
-    Task ReceiveComment(PostCommentResponse comment);
-    Task CommentDeleted(string commentId);
-}
+namespace Woodshed.API.Hubs;
 
 [Authorize]
 public class PostCommentHub(IMediator mediator) : Hub<ICommentClient>

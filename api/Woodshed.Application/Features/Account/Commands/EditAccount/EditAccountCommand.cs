@@ -1,7 +1,7 @@
 using MediatR;
-using Woodshed.Application.Models.Request.Identity;
+using Woodshed.Application.Models.Request.Account;
+using Woodshed.Application.Models.Response.Account;
 using Woodshed.Application.Models.Response.Common;
-using Woodshed.Application.Models.Response.Identity;
 
 namespace Woodshed.Application.Features.Account.Commands.EditAccount;
 

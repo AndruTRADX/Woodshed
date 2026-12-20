@@ -2,9 +2,9 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authorization.Policy;
 using Woodshed.Application.Models.Response.Common;
 
-namespace Woodshed.API.Middleware;
+namespace Woodshed.API.Security;
 
-public class UnauthorizedMiddleware : IAuthorizationMiddlewareResultHandler
+public class UnauthorizedResultHandler : IAuthorizationMiddlewareResultHandler
 {
     private readonly AuthorizationMiddlewareResultHandler _default = new();
 

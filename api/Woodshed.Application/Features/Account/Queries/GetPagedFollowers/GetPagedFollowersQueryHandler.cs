@@ -3,8 +3,8 @@ using MediatR;
 using Woodshed.Application.Contracts.Identity;
 using Woodshed.Application.Contracts.Persistence;
 using Woodshed.Application.Mappings;
+using Woodshed.Application.Models.Response.Account;
 using Woodshed.Application.Models.Response.Common;
-using Woodshed.Application.Models.Response.Follow;
 using Woodshed.Application.Specifications.AccountFollowers;
 using Woodshed.Domain;
 

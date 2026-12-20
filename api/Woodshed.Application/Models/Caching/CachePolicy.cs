@@ -1,4 +1,4 @@
-namespace Woodshed.Application.Contracts.Caching;
+namespace Woodshed.Application.Models.Caching;
 
 /// <summary>
 /// Expiration for a cache entry. Sliding resets on every read; absolute is the hard upper bound

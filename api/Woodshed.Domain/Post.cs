@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Woodshed.Domain.Common;
 using Woodshed.Domain.Constraints;
+using Woodshed.Domain.Exceptions;
 using Woodshed.Domain.Identity;
 
 namespace Woodshed.Domain;

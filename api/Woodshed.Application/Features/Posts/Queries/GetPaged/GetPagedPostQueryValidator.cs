@@ -1,4 +1,4 @@
-using Woodshed.Application.Specifications;
+using Woodshed.Application.Validation;
 
 namespace Woodshed.Application.Features.Posts.Queries.GetPaged;
 

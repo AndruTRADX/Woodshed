@@ -1,5 +1,5 @@
 using FluentValidation;
-using Woodshed.Domain.Common;
+using Woodshed.Domain.Exceptions;
 
 namespace Woodshed.Application.Exceptions;
 

@@ -1,11 +1,10 @@
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
 using Woodshed.API;
+using Woodshed.API.Hubs;
 using Woodshed.API.Middleware;
 using Woodshed.API.Security;
-using Woodshed.API.SignalR;
 using Woodshed.Application;
 using Woodshed.Application.Models.Response.Common;
 using Woodshed.Domain.Identity;
@@ -17,13 +16,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-builder.Services.AddSingleton<HubRateLimitFilter>();
-builder.Services.AddSingleton<HubUserContextFilter>();
-builder.Services.AddSignalR(options =>
-{
-    options.AddFilter<HubRateLimitFilter>();
-    options.AddFilter<HubUserContextFilter>();
-});
+builder.Services.AddHubs();
 builder.Services.AddApiRateLimiting();
 
 // Behind a reverse proxy (nginx, Caddy...) this restores the real client IP and scheme.
@@ -109,12 +102,8 @@ app.MapGroup("api")
     .RequireRateLimiting(RateLimitPolicies.Auth);
 
 app.MapControllers();
-
-/*** 
-    TODO: Find a better place to leave these MapHubs, in an independent file
-    where we can place multiple of them
-***/
-app.MapHub<PostCommentHub>("/hubs/comments"); 
+app.MapHubs();
+app.MapHealthChecks("/health");
 
 // Unknown API or hub routes get a JSON 404 instead of the SPA's index.html.
 var notFoundEndpoint = () => Results.NotFound(
@@ -132,14 +121,16 @@ using (var scoped = app.Services.CreateScope())
     try
     {
         var context = service.GetRequiredService<AppDbContext>();
-        await context.Database.MigrateAsync();
+
+        if (app.Environment.IsDevelopment())
+            await context.Database.MigrateAsync();
 
         await AppDbContextSeed.SeedAsync(context, loggerFactory);
     }
     catch (Exception ex)
     {
         var logger = loggerFactory.CreateLogger<Program>();
-        logger.LogError(ex, "Migration error");
+        logger.LogError(ex, "Database startup error");
         throw;
     }
 }

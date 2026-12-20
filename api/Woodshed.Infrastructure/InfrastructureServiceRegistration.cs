@@ -6,7 +6,7 @@ using Woodshed.Application.Contracts.Identity;
 using Woodshed.Application.Contracts.Persistence;
 using Woodshed.Application.Contracts.Photos;
 using Woodshed.Application.Contracts.Videos;
-using Woodshed.Infrastructure.Models;
+using Woodshed.Infrastructure.Options;
 using Woodshed.Infrastructure.Persistence;
 using Woodshed.Infrastructure.Repositories;
 using Woodshed.Infrastructure.Security;
@@ -24,6 +24,9 @@ public static class InfrastructureServiceRegistration
         {
             options.UseSqlServer(connectionString);
         });
+
+        services.AddHealthChecks()
+            .AddDbContextCheck<AppDbContext>();
 
         services.AddHttpContextAccessor();
 

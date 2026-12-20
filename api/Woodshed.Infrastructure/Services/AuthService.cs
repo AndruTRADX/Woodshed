@@ -10,7 +10,7 @@ namespace Woodshed.Infrastructure.Services;
 
 public class AuthService(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager) : IAuthService
 {
-    public async Task<RegisterUserResponse> RegisterUserAsync(RegisterUserRequest request, CancellationToken cancellationToken)
+    public async Task<RegisterUserResponse> RegisterUserAsync(RegisterUserRequest request, CancellationToken cancellationToken = default)
     {
         var existingEmail = await userManager.FindByEmailAsync(request.Email);
 

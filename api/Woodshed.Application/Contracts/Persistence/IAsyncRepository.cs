@@ -6,60 +6,60 @@ namespace Woodshed.Application.Contracts.Persistence;
 
 public interface IAsyncRepository<T> where T : BaseDomainModel
 {
-    Task<IReadOnlyList<T>> GetAllAsync(CancellationToken cancellationToken);
+    Task<IReadOnlyList<T>> GetAllAsync(CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<T>> GetAsync(
-        CancellationToken cancellationToken,
         Expression<Func<T, bool>>? predicate = null,
         Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
-        bool enableTracking = false
+        bool enableTracking = false,
+        CancellationToken cancellationToken = default
     );
     Task<IReadOnlyList<T>> GetAsync(
         List<string> includeStrings,
-        CancellationToken cancellationToken,
         Expression<Func<T, bool>>? predicate = null,
         Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
-        bool enableTracking = false
+        bool enableTracking = false,
+        CancellationToken cancellationToken = default
     );
     Task<IReadOnlyList<T>> GetAsync(
         List<Expression<Func<T, object>>> includes,
-        CancellationToken cancellationToken,
         Expression<Func<T, bool>>? predicate = null,
         Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
-        bool enableTracking = false
+        bool enableTracking = false,
+        CancellationToken cancellationToken = default
     );
 
     Task<T?> GetFirstAsync(
-        CancellationToken cancellationToken,
         Expression<Func<T, bool>>? predicate = null,
         Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
-        bool enableTracking = false
+        bool enableTracking = false,
+        CancellationToken cancellationToken = default
     );
     Task<T?> GetFirstAsync(
         List<string> includeStrings,
-        CancellationToken cancellationToken,
         Expression<Func<T, bool>>? predicate = null,
         Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
-        bool enableTracking = false
+        bool enableTracking = false,
+        CancellationToken cancellationToken = default
     );
     Task<T?> GetFirstAsync(
         List<Expression<Func<T, object>>> includes,
-        CancellationToken cancellationToken,
         Expression<Func<T, bool>>? predicate = null,
         Func<IQueryable<T>, IOrderedQueryable<T>>? orderBy = null,
-        bool enableTracking = false
+        bool enableTracking = false,
+        CancellationToken cancellationToken = default
     );
     Task<TResult?> GetFirstAsync<TResult>(
         Expression<Func<T, bool>> predicate,
         Func<IQueryable<T>, IQueryable<TResult>> projection,
-        CancellationToken cancellationToken);
+        CancellationToken cancellationToken = default);
 
     void AddEntity(T entity);
     void UpdateEntity(T entity);
     void DeleteEntity(T entity);
 
-    Task<T?> GetByIdWithSpec(ISpecification<T> specification, CancellationToken cancellationToken);
-    Task<IReadOnlyList<T>> GetAllWithSpec(ISpecification<T> specification, CancellationToken cancellationToken);
-    Task<IReadOnlyList<TResult>> GetAllWithSpec<TResult>(ISpecification<T> specification, Func<IQueryable<T>, IQueryable<TResult>> projection, CancellationToken cancellationToken);
-    Task<int> CountAsync(ISpecification<T> specification, CancellationToken cancellationToken);
+    Task<T?> GetByIdWithSpec(ISpecification<T> specification, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<T>> GetAllWithSpec(ISpecification<T> specification, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<TResult>> GetAllWithSpec<TResult>(ISpecification<T> specification, Func<IQueryable<T>, IQueryable<TResult>> projection, CancellationToken cancellationToken = default);
+    Task<int> CountAsync(ISpecification<T> specification, CancellationToken cancellationToken = default);
 }

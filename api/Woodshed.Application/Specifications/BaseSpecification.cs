@@ -62,7 +62,9 @@ public class BaseSpecification<T> : ISpecification<T>
 
     protected void ApplyPaging(SpecificationParams specParams)
     {
-        ApplyPaging(specParams.PageSize * (specParams.PageIndex - 1), specParams.PageSize);
+        var skip = (long)specParams.PageSize * (specParams.PageIndex - 1);
+
+        ApplyPaging((int)Math.Min(skip, int.MaxValue), specParams.PageSize);
     }
 
     protected void ApplyPaging(int skip, int take)

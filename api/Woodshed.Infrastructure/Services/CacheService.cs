@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Caching.Memory;
 using Woodshed.Application.Contracts.Caching;
+using Woodshed.Application.Models.Caching;
 
 namespace Woodshed.Infrastructure.Services;
 
@@ -20,8 +21,8 @@ public sealed class CacheService(IMemoryCache memoryCache) : ICacheService
     public async Task<T?> GetOrCreateAsync<T>(
         string key,
         Func<CancellationToken, Task<T?>> factory,
-        CancellationToken cancellationToken,
-        CachePolicy? policy = null) where T : class
+        CachePolicy? policy = null,
+        CancellationToken cancellationToken = default) where T : class
     {
         if (memoryCache.TryGetValue(key, out T? cached))
         {

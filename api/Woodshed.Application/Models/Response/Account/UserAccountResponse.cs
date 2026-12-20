@@ -1,4 +1,4 @@
-namespace Woodshed.Application.Models.Response.Identity;
+namespace Woodshed.Application.Models.Response.Account;
 
 public class UserAccountResponse
 {

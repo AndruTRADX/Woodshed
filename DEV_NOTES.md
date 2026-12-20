@@ -27,3 +27,20 @@ As mentioned in the previous section, I want Woodshed to be a personalized exper
 ## The domain depends on ASP.NET Identity
 
 `ApplicationUser : IdentityUser` means `Woodshed.Domain` references `Microsoft.Extensions.Identity.Stores`. This is a conscious trade-off: separating a domain `User` from the Identity user would need a second table (or a 1:1 link), extra mapping and changes in every service that touches users, for very little gain in this project. If the domain ever needs to be independent from Identity, this is the place to start.
+
+## Database migrations in production
+
+The API only applies migrations on startup in Development. In production, if several instances start at the same time they would all try to migrate the database at once, so migrations are applied as a deploy step, before the new version of the API starts. The seed (instruments and proficiencies) still runs on startup in every environment, so the migrations must be applied first.
+
+Two ways to do it, run from the `api` folder:
+
+```bash
+# A self-contained executable that applies the pending migrations
+dotnet ef migrations bundle --project Woodshed.Infrastructure --startup-project Woodshed.API -o efbundle
+./efbundle --connection "<connection string>"
+
+# Or a SQL script that can be reviewed and run by hand; it skips migrations already applied
+dotnet ef migrations script --idempotent --project Woodshed.Infrastructure --startup-project Woodshed.API -o migrate.sql
+```
+
+The API exposes `/health`, which checks that the database is reachable: `200 Healthy` or `503 Unhealthy`. It's outside `/api`, so the global rate limiter doesn't apply to it.

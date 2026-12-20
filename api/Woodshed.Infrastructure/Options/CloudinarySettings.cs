@@ -1,4 +1,4 @@
-namespace Woodshed.Infrastructure.Models;
+namespace Woodshed.Infrastructure.Options;
 
 public class CloudinarySettings
 {

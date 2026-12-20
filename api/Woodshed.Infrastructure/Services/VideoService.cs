@@ -5,7 +5,7 @@ using Woodshed.Application.Contracts.Videos;
 using Woodshed.Application.Exceptions;
 using Woodshed.Application.Models.Files;
 using Woodshed.Application.Models.Videos;
-using Woodshed.Infrastructure.Models;
+using Woodshed.Infrastructure.Options;
 
 namespace Woodshed.Infrastructure.Services;
 
@@ -27,7 +27,7 @@ public class VideoService : IVideoService
         _cloudinary = new Cloudinary(new Account(settings.CloudName, settings.ApiKey, settings.ApiSecret));
     }
 
-    public async Task<VideoUploadResults?> UploadVideo(FileUpload file, CancellationToken cancellationToken)
+    public async Task<VideoUploadResults?> UploadVideo(FileUpload file, CancellationToken cancellationToken = default)
     {
         if (file.Length == 0)
         {

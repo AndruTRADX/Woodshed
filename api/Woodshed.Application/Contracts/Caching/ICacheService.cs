@@ -1,3 +1,5 @@
+using Woodshed.Application.Models.Caching;
+
 namespace Woodshed.Application.Contracts.Caching;
 
 public interface ICacheService
@@ -10,8 +12,8 @@ public interface ICacheService
     Task<T?> GetOrCreateAsync<T>(
         string key,
         Func<CancellationToken, Task<T?>> factory,
-        CancellationToken cancellationToken,
-        CachePolicy? policy = null) where T : class;
+        CachePolicy? policy = null,
+        CancellationToken cancellationToken = default) where T : class;
 
     /// <summary>Adds or replaces the entry for <paramref name="key"/>.</summary>
     void Set<T>(string key, T value, CachePolicy? policy = null) where T : class;

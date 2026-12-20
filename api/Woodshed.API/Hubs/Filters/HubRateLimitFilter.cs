@@ -1,7 +1,7 @@
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.SignalR;
 
-namespace Woodshed.API.SignalR;
+namespace Woodshed.API.Hubs.Filters;
 
 /// <summary>
 /// The HTTP rate limiter only sees the request that opens a hub connection; every message after that

@@ -14,10 +14,9 @@ using Woodshed.Application.Features.Account.Queries.GetById;
 using Woodshed.Application.Features.Account.Queries.GetPagedFollowers;
 using Woodshed.Application.Features.Account.Queries.GetPagedFollowing;
 using Woodshed.Application.Features.Account.Queries.GetPagedPhotos;
-using Woodshed.Application.Models.Request.Identity;
+using Woodshed.Application.Models.Request.Account;
+using Woodshed.Application.Models.Response.Account;
 using Woodshed.Application.Models.Response.Common;
-using Woodshed.Application.Models.Response.Follow;
-using Woodshed.Application.Models.Response.Identity;
 using Woodshed.Application.Models.Response.Photos;
 
 namespace Woodshed.API.Controllers;

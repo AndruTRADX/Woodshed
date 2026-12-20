@@ -1,6 +1,5 @@
-using Woodshed.Application.Models.Response.Identity;
 
-namespace Woodshed.Application.Models.Response.Follow;
+namespace Woodshed.Application.Models.Response.Account;
 
 public class FollowerResponse
 {

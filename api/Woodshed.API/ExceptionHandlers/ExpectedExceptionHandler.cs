@@ -3,11 +3,11 @@ using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Woodshed.Application.Exceptions;
 using Woodshed.Application.Models.Response.Common;
-using Woodshed.Domain.Common;
+using Woodshed.Domain.Exceptions;
 
 namespace Woodshed.API.ExceptionHandlers;
 
-public class KnownExceptionHandler(ILogger<KnownExceptionHandler> logger) : IExceptionHandler
+public class ExpectedExceptionHandler(ILogger<ExpectedExceptionHandler> logger) : IExceptionHandler
 {
     private static readonly int[] UniqueConstraintErrorNumbers = [2627, 2601];
 

@@ -1,7 +1,8 @@
 using FluentValidation;
 using Woodshed.Application.Constants.Limits;
+using Woodshed.Application.Specifications;
 
-namespace Woodshed.Application.Specifications;
+namespace Woodshed.Application.Validation;
 
 public abstract class SpecificationParamsValidator<T> : AbstractValidator<T> where T : SpecificationParams
 {

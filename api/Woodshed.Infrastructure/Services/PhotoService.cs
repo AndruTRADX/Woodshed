@@ -5,7 +5,7 @@ using SkiaSharp;
 using Woodshed.Application.Contracts.Photos;
 using Woodshed.Application.Models.Files;
 using Woodshed.Application.Models.Photos;
-using Woodshed.Infrastructure.Models;
+using Woodshed.Infrastructure.Options;
 
 namespace Woodshed.Infrastructure.Services;
 
@@ -43,7 +43,7 @@ public class PhotoService : IPhotoService
         return result.Result;
     }
 
-    public async Task<PhotoUploadResults?> UploadPhoto(FileUpload file, CancellationToken cancellationToken)
+    public async Task<PhotoUploadResults?> UploadPhoto(FileUpload file, CancellationToken cancellationToken = default)
     {
         if (file.Length == 0)
         {
