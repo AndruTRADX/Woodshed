@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.SignalR;
-using Woodshed.Infrastructure.Security;
+using Woodshed.Infrastructure.Identity;
 
 namespace Woodshed.API.Hubs.Filters;
 

@@ -2,7 +2,7 @@ using Microsoft.Extensions.Caching.Memory;
 using Woodshed.Application.Contracts.Caching;
 using Woodshed.Application.Models.Caching;
 
-namespace Woodshed.Infrastructure.Services;
+namespace Woodshed.Infrastructure.Caching;
 
 // Singleton: it owns the locks, so it must outlive a request.
 public sealed class CacheService(IMemoryCache memoryCache) : ICacheService

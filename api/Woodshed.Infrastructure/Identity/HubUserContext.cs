@@ -1,6 +1,6 @@
 using System.Security.Claims;
 
-namespace Woodshed.Infrastructure.Security;
+namespace Woodshed.Infrastructure.Identity;
 
 public sealed class HubUserContext
 {

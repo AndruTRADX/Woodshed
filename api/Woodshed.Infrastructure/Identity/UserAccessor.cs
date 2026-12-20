@@ -6,7 +6,7 @@ using Woodshed.Application.Exceptions;
 using Woodshed.Application.Models.Response.Identity;
 using Woodshed.Domain.Identity;
 
-namespace Woodshed.Infrastructure.Security;
+namespace Woodshed.Infrastructure.Identity;
 
 public class UserAccessor(
     UserManager<ApplicationUser> userManager,

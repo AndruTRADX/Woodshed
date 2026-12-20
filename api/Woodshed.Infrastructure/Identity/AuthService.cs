@@ -6,7 +6,7 @@ using Woodshed.Application.Models.Request.Identity;
 using Woodshed.Application.Models.Response.Identity;
 using Woodshed.Domain.Identity;
 
-namespace Woodshed.Infrastructure.Services;
+namespace Woodshed.Infrastructure.Identity;
 
 public class AuthService(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager) : IAuthService
 {

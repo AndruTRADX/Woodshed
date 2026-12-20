@@ -10,7 +10,7 @@ using Woodshed.Application.Models.Response.Account;
 using Woodshed.Domain;
 using Woodshed.Domain.Identity;
 
-namespace Woodshed.Infrastructure.Services;
+namespace Woodshed.Infrastructure.Identity;
 
 public class UserAccountService(UserManager<ApplicationUser> userManager, IUnitOfWork unitOfWork, IMapper mapper) : IUserAccountService
 {

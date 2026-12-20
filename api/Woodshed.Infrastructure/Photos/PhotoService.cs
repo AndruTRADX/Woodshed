@@ -7,7 +7,7 @@ using Woodshed.Application.Models.Files;
 using Woodshed.Application.Models.Photos;
 using Woodshed.Infrastructure.Options;
 
-namespace Woodshed.Infrastructure.Services;
+namespace Woodshed.Infrastructure.Photos;
 
 public class PhotoService : IPhotoService
 {

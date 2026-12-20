@@ -3,10 +3,9 @@ using Microsoft.EntityFrameworkCore;
 using Woodshed.Application.Contracts.Persistence;
 using Woodshed.Application.Contracts.Specifications;
 using Woodshed.Domain.Common;
-using Woodshed.Infrastructure.Persistence;
 using Woodshed.Infrastructure.Specifications;
 
-namespace Woodshed.Infrastructure.Repositories;
+namespace Woodshed.Infrastructure.Persistence.Repositories;
 
 public class RepositoryBase<T>(AppDbContext dbContext) : IAsyncRepository<T> where T : BaseDomainModel
 {

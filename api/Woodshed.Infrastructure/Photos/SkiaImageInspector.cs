@@ -2,7 +2,7 @@ using SkiaSharp;
 using Woodshed.Application.Contracts.Photos;
 using Woodshed.Application.Models.Photos;
 
-namespace Woodshed.Infrastructure.Services;
+namespace Woodshed.Infrastructure.Photos;
 
 public class SkiaImageInspector : IImageInspector
 {

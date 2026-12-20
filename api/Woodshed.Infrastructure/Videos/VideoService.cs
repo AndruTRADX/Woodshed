@@ -7,7 +7,7 @@ using Woodshed.Application.Models.Files;
 using Woodshed.Application.Models.Videos;
 using Woodshed.Infrastructure.Options;
 
-namespace Woodshed.Infrastructure.Services;
+namespace Woodshed.Infrastructure.Videos;
 
 public class VideoService : IVideoService
 {

@@ -6,11 +6,13 @@ using Woodshed.Application.Contracts.Identity;
 using Woodshed.Application.Contracts.Persistence;
 using Woodshed.Application.Contracts.Photos;
 using Woodshed.Application.Contracts.Videos;
+using Woodshed.Infrastructure.Caching;
+using Woodshed.Infrastructure.Identity;
 using Woodshed.Infrastructure.Options;
 using Woodshed.Infrastructure.Persistence;
-using Woodshed.Infrastructure.Repositories;
-using Woodshed.Infrastructure.Security;
-using Woodshed.Infrastructure.Services;
+using Woodshed.Infrastructure.Persistence.Repositories;
+using Woodshed.Infrastructure.Photos;
+using Woodshed.Infrastructure.Videos;
 
 namespace Woodshed.Infrastructure;
 

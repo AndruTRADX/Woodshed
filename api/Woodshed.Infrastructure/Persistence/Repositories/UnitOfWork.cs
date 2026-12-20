@@ -1,8 +1,7 @@
 using Woodshed.Application.Contracts.Persistence;
 using Woodshed.Domain.Common;
-using Woodshed.Infrastructure.Persistence;
 
-namespace Woodshed.Infrastructure.Repositories;
+namespace Woodshed.Infrastructure.Persistence.Repositories;
 
 public class UnitOfWork(AppDbContext context) : IUnitOfWork
 {
