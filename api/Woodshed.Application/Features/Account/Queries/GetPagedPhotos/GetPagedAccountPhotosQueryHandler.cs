@@ -6,7 +6,7 @@ using Woodshed.Application.Models.Response.Photos;
 using Woodshed.Application.Specifications.Photos;
 using Woodshed.Domain;
 
-namespace Woodshed.Application.Features.Account.Queries.GetPagePhotos;
+namespace Woodshed.Application.Features.Account.Queries.GetPagedPhotos;
 
 public class GetPagedAccountPhotosQueryHandler(IMapper mapper, IUnitOfWork unitOfWork) : IRequestHandler<GetPagedAccountPhotosQuery, ApiResponse<PagedResponse<PhotoResponse>>>
 {

@@ -1,5 +1,5 @@
 using FluentValidation;
-using Woodshed.Domain.Constraints;
+using Woodshed.Application.Validation;
 
 namespace Woodshed.Application.Features.PostLikes.Commands.Create;
 
@@ -7,10 +7,6 @@ public class CreatePostLikeCommandValidator : AbstractValidator<CreatePostLikeCo
 {
     public CreatePostLikeCommandValidator()
     {
-        RuleFor(x => x.PostId)
-            .NotNull().NotEmpty()
-            .WithMessage("PostId is required")
-            .MaximumLength(EntityConstraints.IdLength)
-            .WithMessage($"PostId must not exceed {EntityConstraints.IdLength} characters");
+        RuleFor(x => x.PostId).EntityId();
     }
 }

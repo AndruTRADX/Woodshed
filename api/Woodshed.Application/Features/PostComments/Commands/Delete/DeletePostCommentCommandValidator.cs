@@ -1,5 +1,5 @@
 using FluentValidation;
-using Woodshed.Domain.Constraints;
+using Woodshed.Application.Validation;
 
 namespace Woodshed.Application.Features.PostComments.Commands.Delete;
 
@@ -7,16 +7,8 @@ public class DeletePostCommentCommandValidator : AbstractValidator<DeletePostCom
 {
     public DeletePostCommentCommandValidator()
     {
-        RuleFor(x => x.PostId)
-            .NotNull().NotEmpty()
-            .WithMessage("PostId is required")
-            .Length(EntityConstraints.IdLength)
-            .WithMessage($"PostId must be {EntityConstraints.IdLength} characters");
+        RuleFor(x => x.PostId).EntityId();
 
-        RuleFor(x => x.CommentId)
-            .NotNull().NotEmpty()
-            .WithMessage("CommentId is required")
-            .Length(EntityConstraints.IdLength)
-            .WithMessage($"CommentId must be {EntityConstraints.IdLength} characters");
+        RuleFor(x => x.CommentId).EntityId();
     }
 }

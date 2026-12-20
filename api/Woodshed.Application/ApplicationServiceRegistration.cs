@@ -5,6 +5,7 @@ using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using Woodshed.Application.Behaviors;
 using Woodshed.Application.Mappings;
+using Woodshed.Application.Validation;
 
 namespace Woodshed.Application;
 
@@ -17,6 +18,8 @@ public static class ApplicationServiceRegistration
             x.AddExpressionMapping();
             x.AddProfile(new MappingProfiles());
         });
+        ValidatorOptions.Global.DisplayNameResolver = (_, member, _) => member?.Name;
+        ValidatorOptions.Global.LanguageManager = new ValidationMessages();
         services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
         services.AddMediatR(cfg =>
         {

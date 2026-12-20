@@ -3,16 +3,16 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Woodshed.API.Security;
-using Woodshed.Application.Features.Account.Actions.AddPhoto;
-using Woodshed.Application.Features.Account.Actions.EditAccount;
-using Woodshed.Application.Features.Account.Actions.FollowAccount;
-using Woodshed.Application.Features.Account.Actions.RemovePhoto;
-using Woodshed.Application.Features.Account.Actions.SetMainPhoto;
-using Woodshed.Application.Features.Account.Actions.Unfollow;
+using Woodshed.Application.Features.Account.Commands.AddPhoto;
+using Woodshed.Application.Features.Account.Commands.EditAccount;
+using Woodshed.Application.Features.Account.Commands.FollowAccount;
+using Woodshed.Application.Features.Account.Commands.RemovePhoto;
+using Woodshed.Application.Features.Account.Commands.SetMainPhoto;
+using Woodshed.Application.Features.Account.Commands.Unfollow;
 using Woodshed.Application.Features.Account.Queries.GetById;
 using Woodshed.Application.Features.Account.Queries.GetPagedFollowers;
 using Woodshed.Application.Features.Account.Queries.GetPagedFollowing;
-using Woodshed.Application.Features.Account.Queries.GetPagePhotos;
+using Woodshed.Application.Features.Account.Queries.GetPagedPhotos;
 using Woodshed.Application.Models.Request.Identity;
 using Woodshed.Application.Models.Request.Photos;
 using Woodshed.Application.Models.Response.Common;
@@ -34,26 +34,26 @@ public class AccountController : BaseApiController
     [HttpPut]
     public async Task<ActionResult<ApiResponse<UserAccountResponse>>> EditAccount([FromBody] EditAccountRequest request)
     {
-        return await Send(new EditAccountAction { Request = request });
+        return await Send(new EditAccountCommand { Request = request });
     }
 
     [HttpPost("photos")]
     [EnableRateLimiting(RateLimitPolicies.Uploads)]
     public async Task<ActionResult<ApiResponse<PhotoResponse>>> AddPhoto([FromForm] AddPhotoRequest request)
     {
-        return await Send(new AddPhotoAccountAction { Request = request });
+        return await Send(new AddPhotoAccountCommand { Request = request });
     }
 
     [HttpDelete("photos/{photoId}")]
     public async Task<ActionResult<ApiResponse<Unit>>> RemovePhoto(string photoId)
     {
-        return await Send(new RemovePhotoAccountAction { PhotoId = photoId });
+        return await Send(new RemovePhotoAccountCommand { PhotoId = photoId });
     }
 
     [HttpPut("photos/{photoId}/main")]
     public async Task<ActionResult<ApiResponse<Unit>>> SetMainPhoto(string photoId)
     {
-        return await Send(new SetMainPhotoAccountAction { PhotoId = photoId });
+        return await Send(new SetMainPhotoAccountCommand { PhotoId = photoId });
     }
 
     [HttpGet("{userId}/photos")]
@@ -66,13 +66,13 @@ public class AccountController : BaseApiController
     [HttpPost("{userId}/follow")]
     public async Task<ActionResult<ApiResponse<Unit>>> Follow(string userId)
     {
-        return await Send(new FollowAccountAction { TargetUserId = userId });
+        return await Send(new FollowAccountCommand { TargetUserId = userId });
     }
 
     [HttpDelete("{userId}/follow")]
     public async Task<ActionResult<ApiResponse<Unit>>> Unfollow(string userId)
     {
-        return await Send(new UnfollowAccountAction { TargetUserId = userId });
+        return await Send(new UnfollowAccountCommand { TargetUserId = userId });
     }
 
     [HttpGet("{userId}/followers")]

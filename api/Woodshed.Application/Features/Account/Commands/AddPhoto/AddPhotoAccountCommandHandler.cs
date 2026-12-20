@@ -8,16 +8,16 @@ using Woodshed.Application.Models.Response.Common;
 using Woodshed.Application.Models.Response.Photos;
 using Woodshed.Domain;
 
-namespace Woodshed.Application.Features.Account.Actions.AddPhoto;
+namespace Woodshed.Application.Features.Account.Commands.AddPhoto;
 
-public class AddPhotoAccountActionHandler(
+public class AddPhotoAccountCommandHandler(
     IUserAccessor userAccessor,
     IUserAccountService accountService,
     IPhotoService photoService,
     IMapper mapper,
-    ILogger<AddPhotoAccountActionHandler> logger) : IRequestHandler<AddPhotoAccountAction, ApiResponse<PhotoResponse>>
+    ILogger<AddPhotoAccountCommandHandler> logger) : IRequestHandler<AddPhotoAccountCommand, ApiResponse<PhotoResponse>>
 {
-    public async Task<ApiResponse<PhotoResponse>> Handle(AddPhotoAccountAction request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<PhotoResponse>> Handle(AddPhotoAccountCommand request, CancellationToken cancellationToken)
     {
         var userId = userAccessor.GetUserId();
 

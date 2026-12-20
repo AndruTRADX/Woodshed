@@ -1,9 +1,9 @@
 using MediatR;
 using Woodshed.Application.Models.Response.Common;
 
-namespace Woodshed.Application.Features.Account.Actions.Unfollow;
+namespace Woodshed.Application.Features.Account.Commands.FollowAccount;
 
-public class UnfollowAccountAction : IRequest<ApiResponse<Unit>>
+public class FollowAccountCommand : IRequest<ApiResponse<Unit>>
 {
     public string TargetUserId { get; set; } = string.Empty;
 }

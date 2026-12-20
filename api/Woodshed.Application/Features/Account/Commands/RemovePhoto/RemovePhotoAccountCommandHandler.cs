@@ -4,15 +4,15 @@ using Woodshed.Application.Contracts.Identity;
 using Woodshed.Application.Contracts.Photos;
 using Woodshed.Application.Models.Response.Common;
 
-namespace Woodshed.Application.Features.Account.Actions.RemovePhoto;
+namespace Woodshed.Application.Features.Account.Commands.RemovePhoto;
 
-public class RemovePhotoAccountActionHandler(
+public class RemovePhotoAccountCommandHandler(
     IUserAccessor userAccessor,
     IUserAccountService accountService,
     IPhotoService photoService,
-    ILogger<RemovePhotoAccountActionHandler> logger) : IRequestHandler<RemovePhotoAccountAction, ApiResponse<Unit>>
+    ILogger<RemovePhotoAccountCommandHandler> logger) : IRequestHandler<RemovePhotoAccountCommand, ApiResponse<Unit>>
 {
-    public async Task<ApiResponse<Unit>> Handle(RemovePhotoAccountAction request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<Unit>> Handle(RemovePhotoAccountCommand request, CancellationToken cancellationToken)
     {
         var userId = userAccessor.GetUserId();
 

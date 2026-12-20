@@ -3,11 +3,11 @@ using Woodshed.Application.Contracts.Identity;
 using Woodshed.Application.Models.Response.Common;
 using Woodshed.Application.Models.Response.Identity;
 
-namespace Woodshed.Application.Features.Account.Actions.EditAccount;
+namespace Woodshed.Application.Features.Account.Commands.EditAccount;
 
-public class EditAccountActionHandler(IUserAccessor userAccessor, IUserAccountService userAccountService) : IRequestHandler<EditAccountAction, ApiResponse<UserAccountResponse>>
+public class EditAccountCommandHandler(IUserAccessor userAccessor, IUserAccountService userAccountService) : IRequestHandler<EditAccountCommand, ApiResponse<UserAccountResponse>>
 {
-    public async Task<ApiResponse<UserAccountResponse>> Handle(EditAccountAction request, CancellationToken cancellationToken)
+    public async Task<ApiResponse<UserAccountResponse>> Handle(EditAccountCommand request, CancellationToken cancellationToken)
     {
         var userId = userAccessor.GetUserId();
 

@@ -1,5 +1,5 @@
 using FluentValidation;
-using Woodshed.Domain.Constraints;
+using Woodshed.Application.Validation;
 
 namespace Woodshed.Application.Features.UserInstruments.Commands.Create;
 
@@ -7,11 +7,7 @@ public class CreateUserInstrumentCommandValidator : AbstractValidator<CreateUser
 {
     public CreateUserInstrumentCommandValidator()
     {
-        RuleFor(x => x.Request.InstrumentId)
-            .NotNull().NotEmpty()
-            .WithMessage("InstrumentId is required")
-            .MaximumLength(EntityConstraints.IdLength)
-            .WithMessage($"InstrumentId must not exceed {EntityConstraints.IdLength} characters");
+        RuleFor(x => x.Request.InstrumentId).EntityId();
 
         RuleFor(x => x.Request.ProficiencyId)
             .IsInEnum()

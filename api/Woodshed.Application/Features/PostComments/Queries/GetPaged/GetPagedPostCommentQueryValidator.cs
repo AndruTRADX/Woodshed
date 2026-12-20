@@ -1,5 +1,5 @@
 using FluentValidation;
-using Woodshed.Domain.Constraints;
+using Woodshed.Application.Validation;
 using Woodshed.Application.Specifications;
 
 namespace Woodshed.Application.Features.PostComments.Queries.GetPaged;
@@ -8,10 +8,6 @@ public class GetPagedPostCommentQueryValidator : SpecificationParamsValidator<Ge
 {
     public GetPagedPostCommentQueryValidator()
     {
-        RuleFor(x => x.PostId)
-            .NotNull().NotEmpty()
-            .WithMessage("PostId is required")
-            .MaximumLength(EntityConstraints.IdLength)
-            .WithMessage($"PostId must not exceed {EntityConstraints.IdLength} characters");
+        RuleFor(x => x.PostId).EntityId();
     }
 }

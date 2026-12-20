@@ -1,5 +1,5 @@
 using FluentValidation;
-using Woodshed.Domain.Constraints;
+using Woodshed.Application.Validation;
 
 namespace Woodshed.Application.Features.UserInstruments.Commands.Update;
 
@@ -7,11 +7,7 @@ public class UpdateUserInstrumentCommandValidator : AbstractValidator<UpdateUser
 {
     public UpdateUserInstrumentCommandValidator()
     {
-        RuleFor(x => x.InstrumentId)
-            .NotNull().NotEmpty()
-            .WithMessage("InstrumentId is required")
-            .MaximumLength(EntityConstraints.IdLength)
-            .WithMessage($"InstrumentId must not exceed {EntityConstraints.IdLength} characters");
+        RuleFor(x => x.InstrumentId).EntityId();
 
         RuleFor(x => x.Request.ProficiencyId)
             .IsInEnum()

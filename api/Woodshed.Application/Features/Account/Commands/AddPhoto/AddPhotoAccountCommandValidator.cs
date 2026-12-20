@@ -3,14 +3,14 @@ using Microsoft.AspNetCore.Http;
 using SkiaSharp;
 using Woodshed.Application.Constants.Limits;
 
-namespace Woodshed.Application.Features.Account.Actions.AddPhoto;
+namespace Woodshed.Application.Features.Account.Commands.AddPhoto;
 
-public class AddPhotoAccountActionValidator : AbstractValidator<AddPhotoAccountAction>
+public class AddPhotoAccountCommandValidator : AbstractValidator<AddPhotoAccountCommand>
 {
     private static readonly string[] AllowedExtensions = [".jpg", ".jpeg", ".png", ".webp"];
     private static readonly string[] AllowedContentTypes = ["image/jpeg", "image/png", "image/webp"];
 
-    public AddPhotoAccountActionValidator()
+    public AddPhotoAccountCommandValidator()
     {
         RuleFor(x => x.Request.File)
             .NotNull()
