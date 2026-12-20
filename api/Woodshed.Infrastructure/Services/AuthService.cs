@@ -21,15 +21,7 @@ public class AuthService(UserManager<ApplicationUser> userManager, SignInManager
 
         if (existingNickName is not null) throw new BadRequestException($"Nickname \"{request.NickName}\" is already taken");
 
-        var user = new ApplicationUser()
-        {
-            Email = request.Email,
-            UserName = request.Email,
-            NickName = request.NickName,
-            Name = request.Name ?? string.Empty,
-            LastName = request.LastName ?? string.Empty,
-            Biography = request.Biography ?? string.Empty,
-        };
+        var user = ApplicationUser.Create(request.Email, request.NickName, request.Name, request.LastName, request.Biography);
 
         var createResult = await userManager.CreateAsync(user, request.Password);
 

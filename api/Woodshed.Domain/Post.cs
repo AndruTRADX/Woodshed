@@ -9,38 +9,47 @@ namespace Woodshed.Domain;
 [Table("tb_post")]
 public class Post : BaseDomainModel
 {
+    private Post() { }
+
     [Column("id")]
     [Key]
     [MaxLength(EntityConstraints.IdLength)]
-    public string Id { get; set; } = Guid.NewGuid().ToString();
+    public string Id { get; private set; } = Guid.NewGuid().ToString();
 
     [Column("content")]
     [MaxLength(PostConstraints.ContentMaxLength)]
-    public required string Content { get; set; }
+    public string Content { get; private set; } = string.Empty;
 
     [Column("has_been_edited")]
-    public bool HasBeenEdited { get; set; }
+    public bool HasBeenEdited { get; private set; }
 
     [Column("created_at")]
-    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public DateTime CreatedAt { get; private set; } = DateTime.UtcNow;
 
     [Column("edited_at")]
-    public DateTime? EditedAt { get; set; }
+    public DateTime? EditedAt { get; private set; }
 
     [Column("user_id")]
     [MaxLength(EntityConstraints.IdLength)]
-    public string UserId { get; set; } = string.Empty;
+    public string UserId { get; private set; } = string.Empty;
 
-    public ApplicationUser User { get; set; } = null!;
+    public ApplicationUser User { get; private set; } = null!;
 
-    public List<PostLike> Likes { get; set; } = [];
-    public List<PostComment> Comments { get; set; } = [];
+    public List<PostLike> Likes { get; private set; } = [];
+    public List<PostComment> Comments { get; private set; } = [];
 
-    public void PrepareUpdate(string userId)
+    public static Post Create(string userId, string content) => new()
+    {
+        UserId = userId,
+        Content = content,
+    };
+
+    public void Edit(string content, string userId)
     {
         if (UserId != userId)
-            throw new DomainException("You cannot update others posts");
+            throw new DomainForbiddenException("You cannot update others posts");
 
+        Content = content;
         HasBeenEdited = true;
         EditedAt = DateTime.UtcNow;
     }
@@ -48,25 +57,20 @@ public class Post : BaseDomainModel
     public void PrepareDelete(string userId)
     {
         if (UserId != userId)
-            throw new DomainException("You cannot delete others posts");
+            throw new DomainForbiddenException("You cannot delete others posts");
     }
 
-    public void AddComment(PostComment comment, string userId)
+    public PostComment AddComment(string userId, string content)
     {
-        comment.PostId = Id;
-        comment.UserId = userId;
+        var comment = PostComment.Create(Id, userId, content);
 
         Comments.Add(comment);
+
+        return comment;
     }
 
     public void AddLike(string userId)
     {
-        var like = new PostLike
-        {
-            PostId = Id,
-            UserId = userId
-        };
-
-        Likes.Add(like);
+        Likes.Add(PostLike.Create(Id, userId));
     }
 }

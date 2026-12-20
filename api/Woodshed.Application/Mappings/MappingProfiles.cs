@@ -32,15 +32,11 @@ public class MappingProfiles : Profile
             .ForMember(dest => dest.IsFollower, opt => opt.MapFrom(src => src.Following.Any(f => f.FolloweeId == currentUserId)))
             .ForMember(dest => dest.IsFollowee, opt => opt.MapFrom(src => src.Followers.Any(f => f.FollowerId == currentUserId)));
 
-        CreateMap<CreatePostRequest, Post>();
-        CreateMap<UpdatePostRequest, Post>();
         CreateMap<Post, PostResponse>()
             .ForMember(dest => dest.CommentsCount, opt => opt.MapFrom(src => src.Comments.Count))
             .ForMember(dest => dest.LikesCount, opt => opt.MapFrom(src => src.Likes.Count))
             .ForMember(dest => dest.IsLiked, opt => opt.MapFrom(src => src.Likes.Any(f => f.UserId == currentUserId)));
 
-        CreateMap<CreatePostCommentRequest, PostComment>();
-        CreateMap<UpdatePostCommentRequest, PostComment>();
         CreateMap<PostComment, PostCommentResponse>();
 
         CreateMap<PostLike, PostLikeResponse>();
@@ -50,8 +46,6 @@ public class MappingProfiles : Profile
         CreateMap<Instrument, InstrumentResponse>();
 
         CreateMap<UserInstrument, UserInstrumentResponse>();
-        CreateMap<CreateUserInstrumentRequest, UserInstrument>();
-        CreateMap<UpdateUserInstrumentRequest, UserInstrument>();
 
         CreateMap<InstrumentProficiency, InstrumentProficiencyResponse>();
     }

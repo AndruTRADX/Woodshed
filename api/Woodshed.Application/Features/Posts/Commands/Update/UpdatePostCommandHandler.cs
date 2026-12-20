@@ -1,4 +1,3 @@
-using AutoMapper;
 using MediatR;
 using Woodshed.Application.Contracts.Identity;
 using Woodshed.Application.Contracts.Persistence;
@@ -8,22 +7,20 @@ using Woodshed.Domain;
 
 namespace Woodshed.Application.Features.Posts.Commands.Update;
 
-public class UpdatePostCommandHandler(IUnitOfWork unitOfWork, IUserAccessor userAccessor, IMapper mapper) : IRequestHandler<UpdatePostCommand, ApiResponse<string>>
+public class UpdatePostCommandHandler(IUnitOfWork unitOfWork, IUserAccessor userAccessor) : IRequestHandler<UpdatePostCommand, ApiResponse<string>>
 {
     public async Task<ApiResponse<string>> Handle(UpdatePostCommand request, CancellationToken cancellationToken)
     {
         var userId = userAccessor.GetUserId();
 
-        var response = await unitOfWork.Repository<Post>().GetFirstAsync(predicate: x => x.Id == request.Id, enableTracking: true, cancellationToken: cancellationToken)
+        var post = await unitOfWork.Repository<Post>().GetFirstAsync(predicate: x => x.Id == request.Id, enableTracking: true, cancellationToken: cancellationToken)
             ?? throw new NotFoundException(nameof(Post), request.Id);
 
-        response.PrepareUpdate(userId);
+        post.Edit(request.Request.Content, userId);
 
-        var data = mapper.Map(request.Request, response);
-
-        unitOfWork.Repository<Post>().UpdateEntity(data);
+        unitOfWork.Repository<Post>().UpdateEntity(post);
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return new ApiResponse<string>(data.Id);
+        return new ApiResponse<string>(post.Id);
     }
 }

@@ -10,21 +10,37 @@ namespace Woodshed.Domain;
 [Table("tb_user_instrument")]
 public class UserInstrument : BaseDomainModel
 {
+    private UserInstrument() { }
+
     [Column("user_id")]
     [MaxLength(EntityConstraints.IdLength)]
-    public string UserId { get; set; } = string.Empty;
+    public string UserId { get; private set; } = string.Empty;
 
     [Column("instrument_id")]
     [MaxLength(EntityConstraints.IdLength)]
-    public string InstrumentId { get; set; } = string.Empty;
+    public string InstrumentId { get; private set; } = string.Empty;
 
     [Column("started_playing_at")]
-    public required DateOnly StartedPlayingAt { get; set; }
+    public DateOnly StartedPlayingAt { get; private set; }
 
     [Column("proficiency_id", TypeName = "varchar(20)")]
-    public ProficiencyLevel ProficiencyId { get; set; }
+    public ProficiencyLevel ProficiencyId { get; private set; }
 
-    public ApplicationUser User { get; set; } = null!;
-    public Instrument Instrument { get; set; } = null!;
-    public InstrumentProficiency Proficiency { get; set; } = null!;
+    public ApplicationUser User { get; private set; } = null!;
+    public Instrument Instrument { get; private set; } = null!;
+    public InstrumentProficiency Proficiency { get; private set; } = null!;
+
+    public static UserInstrument Create(string userId, string instrumentId, ProficiencyLevel proficiencyId, DateOnly startedPlayingAt) => new()
+    {
+        UserId = userId,
+        InstrumentId = instrumentId,
+        ProficiencyId = proficiencyId,
+        StartedPlayingAt = startedPlayingAt,
+    };
+
+    public void Update(ProficiencyLevel proficiencyId, DateOnly startedPlayingAt)
+    {
+        ProficiencyId = proficiencyId;
+        StartedPlayingAt = startedPlayingAt;
+    }
 }

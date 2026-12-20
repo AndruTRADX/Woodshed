@@ -1,4 +1,3 @@
-using AutoMapper;
 using MediatR;
 using Woodshed.Application.Contracts.Identity;
 using Woodshed.Application.Contracts.Persistence;
@@ -8,18 +7,17 @@ using Woodshed.Domain;
 
 namespace Woodshed.Application.Features.Posts.Commands.Create;
 
-public class CreatePostCommandHandler(IUserAccessor userAccessor, IUnitOfWork unitOfWork, IMapper mapper) : IRequestHandler<CreatePostCommand, ApiResponse<string>>
+public class CreatePostCommandHandler(IUserAccessor userAccessor, IUnitOfWork unitOfWork) : IRequestHandler<CreatePostCommand, ApiResponse<string>>
 {
     public async Task<ApiResponse<string>> Handle(CreatePostCommand request, CancellationToken cancellationToken)
     {
         var userId = userAccessor.GetUserId();
 
-        var data = mapper.Map<Post>(request.Request);
-        data.UserId = userId;
+        var post = Post.Create(userId, request.Request.Content);
 
-        unitOfWork.Repository<Post>().AddEntity(data);
+        unitOfWork.Repository<Post>().AddEntity(post);
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return new ApiResponse<string>(data.Id);
+        return new ApiResponse<string>(post.Id);
     }
 }

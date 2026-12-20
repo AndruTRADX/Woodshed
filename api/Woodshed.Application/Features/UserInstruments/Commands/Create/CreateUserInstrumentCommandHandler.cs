@@ -1,4 +1,3 @@
-using AutoMapper;
 using MediatR;
 using Woodshed.Application.Constants.Keys;
 using Woodshed.Application.Contracts.Caching;
@@ -10,7 +9,7 @@ using Woodshed.Domain;
 
 namespace Woodshed.Application.Features.UserInstruments.Commands.Create;
 
-public class CreateUserInstrumentCommandHandler(IUnitOfWork unitOfWork, IMapper mapper, IUserAccessor userAccessor, ICacheService cache) : IRequestHandler<CreateUserInstrumentCommand, ApiResponse<Unit>>
+public class CreateUserInstrumentCommandHandler(IUnitOfWork unitOfWork, IUserAccessor userAccessor, ICacheService cache) : IRequestHandler<CreateUserInstrumentCommand, ApiResponse<Unit>>
 {
     public async Task<ApiResponse<Unit>> Handle(CreateUserInstrumentCommand request, CancellationToken cancellationToken)
     {
@@ -22,10 +21,13 @@ public class CreateUserInstrumentCommandHandler(IUnitOfWork unitOfWork, IMapper 
         _ = await unitOfWork.Repository<InstrumentProficiency>().GetFirstAsync(predicate: x => x.Code == request.Request.ProficiencyId, cancellationToken: cancellationToken)
             ?? throw new NotFoundException(nameof(InstrumentProficiency), request.Request.ProficiencyId);
 
-        var data = mapper.Map<UserInstrument>(request.Request);
-        data.UserId = userId;
+        var userInstrument = UserInstrument.Create(
+            userId,
+            request.Request.InstrumentId,
+            request.Request.ProficiencyId,
+            request.Request.StartedPlayingAt);
 
-        unitOfWork.Repository<UserInstrument>().AddEntity(data);
+        unitOfWork.Repository<UserInstrument>().AddEntity(userInstrument);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
 

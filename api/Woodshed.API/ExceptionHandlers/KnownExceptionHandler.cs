@@ -37,6 +37,8 @@ public class KnownExceptionHandler(ILogger<KnownExceptionHandler> logger) : IExc
         UnauthorizedException => (StatusCodes.Status401Unauthorized, "Unauthorized", exception.Message),
         ForbiddenException => (StatusCodes.Status403Forbidden, "Forbidden", exception.Message),
         NotFoundException => (StatusCodes.Status404NotFound, "Resource Not Found", exception.Message),
+        DomainForbiddenException => (StatusCodes.Status403Forbidden, "Forbidden", exception.Message),
+        DomainNotFoundException => (StatusCodes.Status404NotFound, "Resource Not Found", exception.Message),
         DomainException => (StatusCodes.Status422UnprocessableEntity, "Unprocessable Content", exception.Message),
         DbUpdateConcurrencyException => (StatusCodes.Status409Conflict, "Conflict", "This record was changed or deleted by another request."),
         DbUpdateException { InnerException: SqlException sqlException } when UniqueConstraintErrorNumbers.Contains(sqlException.Number)

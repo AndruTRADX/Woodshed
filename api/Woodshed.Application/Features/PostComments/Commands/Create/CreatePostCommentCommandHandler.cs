@@ -13,19 +13,17 @@ public class CreatePostCommentCommandHandler(IUnitOfWork unitOfWork, IUserAccess
 {
     public async Task<ApiResponse<PostCommentResponse>> Handle(CreatePostCommentCommand request, CancellationToken cancellationToken)
     {
-        var response = await unitOfWork.Repository<Post>().GetFirstAsync(predicate: x => x.Id == request.PostId, enableTracking: true, cancellationToken: cancellationToken)
+        var post = await unitOfWork.Repository<Post>().GetFirstAsync(predicate: x => x.Id == request.PostId, enableTracking: true, cancellationToken: cancellationToken)
             ?? throw new NotFoundException(nameof(Post), request.PostId);
 
         var userId = userAccessor.GetUserId();
 
-        var data = mapper.Map<PostComment>(request.Request);
-
-        response.AddComment(data, userId);
+        var comment = post.AddComment(userId, request.Request.Content);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
-        var savedComment = await unitOfWork.Repository<PostComment>().GetFirstAsync(predicate: x => x.Id == data.Id, includeStrings: ["User"], enableTracking: false, cancellationToken: cancellationToken)
-            ?? throw new NotFoundException(nameof(PostComment), data.Id);
+        var savedComment = await unitOfWork.Repository<PostComment>().GetFirstAsync(predicate: x => x.Id == comment.Id, includeStrings: ["User"], enableTracking: false, cancellationToken: cancellationToken)
+            ?? throw new NotFoundException(nameof(PostComment), comment.Id);
 
         return new ApiResponse<PostCommentResponse>(mapper.Map<PostCommentResponse>(savedComment));
     }
