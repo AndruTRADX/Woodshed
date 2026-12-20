@@ -16,7 +16,10 @@ import { Spinner } from "@sharedUi/spinner";
 import DropZone from "@sharedForms/DropZone";
 import { useAddPhotoAccount } from "@/features/account/hooks/api/useAccount";
 import { getCroppedImageFile, type CropArea } from "@/shared/lib/cropImage";
-import { AddPhotoRequestSchema } from "@/features/account/schemas/request/AddPhotoRequest";
+import {
+  ACCEPTED_FILE_TYPES,
+  AddPhotoRequestSchema,
+} from "@/features/account/schemas/request/AddPhotoRequest";
 import { toast } from "@/shared/stores/toastStore";
 import ImageCropper from "@/shared/components/common/ImageCropper";
 
@@ -141,7 +144,7 @@ export default function SubmitPhotoForm({ onSuccess }: Props) {
               <DropZone
                 control={control}
                 name="file"
-                accept="image/jpeg,image/png"
+                accept={ACCEPTED_FILE_TYPES.join(",")}
               />
             </FieldGroup>
           </form>

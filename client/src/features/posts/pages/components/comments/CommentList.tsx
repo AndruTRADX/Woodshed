@@ -17,6 +17,7 @@ interface Props {
   isLoadingComments: boolean;
   hasMoreComments: boolean;
   onLoadMore: () => void;
+  onEdit: (comment: PostCommentResponse) => void;
   onDelete: (commentId: string) => void;
 }
 
@@ -26,6 +27,7 @@ export default function CommentList({
   isLoadingComments,
   hasMoreComments,
   onLoadMore,
+  onEdit,
   onDelete,
 }: Props) {
   if (isLoadingComments) {
@@ -60,6 +62,7 @@ export default function CommentList({
           key={comment.id}
           comment={comment}
           isOwnComment={comment.user.id === currentUserId}
+          onEdit={onEdit}
           onDelete={onDelete}
         />
       ))}

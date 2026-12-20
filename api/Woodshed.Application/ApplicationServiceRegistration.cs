@@ -18,6 +18,7 @@ public static class ApplicationServiceRegistration
             x.AddExpressionMapping();
             x.AddProfile(new MappingProfiles());
         });
+        ValidatorOptions.Global.PropertyNameResolver = (_, member, _) => member?.Name;
         ValidatorOptions.Global.DisplayNameResolver = (_, member, _) => member?.Name;
         ValidatorOptions.Global.LanguageManager = new ValidationMessages();
         services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());

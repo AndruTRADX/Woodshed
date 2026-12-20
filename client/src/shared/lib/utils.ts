@@ -11,7 +11,7 @@ export const requiredString = (fieldName: string, min = 1, max?: number) => {
 
   let schema = z
     .string({ message: `${fieldName} is required` })
-    .min(1, `${fieldName} is required`)
+    .refine((val) => val.trim().length > 0, `${fieldName} is required`)
     .refine(
       (val) => !hasCustomMin || val.length >= min,
       `${fieldName} must have at least ${min} characters`,

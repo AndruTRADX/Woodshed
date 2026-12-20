@@ -137,6 +137,9 @@ export const useCommentsHub = (postId: string | undefined) => {
           dispatch({ type: "comment-upserted", comment });
           if (postId) bumpCommentsCount(queryClient, postId, 1);
         },
+        CommentUpdated: (comment: PostCommentResponse) => {
+          dispatch({ type: "comment-upserted", comment });
+        },
         CommentDeleted: (commentId: string) => {
           dispatch({ type: "comment-removed", commentId });
           if (postId) bumpCommentsCount(queryClient, postId, -1);
@@ -200,6 +203,44 @@ export const useCommentsHub = (postId: string | undefined) => {
     },
   });
 
+  const updateCommentMutation = useMutation({
+    mutationFn: ({
+      commentId,
+      content,
+    }: {
+      commentId: string;
+      content: string;
+    }) =>
+      invokeHubMethod(
+        connectionRef,
+        "UpdateComment",
+        postId,
+        commentId,
+        content,
+      ),
+    onMutate: ({ commentId, content }) => {
+      const previousCache = cache;
+      const comment = cache.comments.find((c) => c.id === commentId);
+      if (comment) {
+        dispatch({
+          type: "comment-upserted",
+          comment: {
+            ...comment,
+            content,
+            hasBeenEdited: true,
+            editedAt: new Date().toISOString(),
+          },
+        });
+      }
+      return { previousCache };
+    },
+    onError: (err, _variables, context) => {
+      if (context?.previousCache)
+        dispatch({ type: "cache-replaced", cache: context.previousCache });
+      showConnectionError(err);
+    },
+  });
+
   const deleteCommentMutation = useMutation({
     mutationFn: (commentId: string) =>
       invokeHubMethod(connectionRef, "DeleteComment", postId, commentId),
@@ -222,6 +263,8 @@ export const useCommentsHub = (postId: string | undefined) => {
     loadMoreComments: loadMoreMutation.mutateAsync,
     sendCommentAsync: sendCommentMutation.mutateAsync,
     isPendingSendComment: sendCommentMutation.isPending,
+    updateCommentAsync: updateCommentMutation.mutateAsync,
+    isPendingUpdateComment: updateCommentMutation.isPending,
     deleteCommentAsync: deleteCommentMutation.mutateAsync,
   };
 };

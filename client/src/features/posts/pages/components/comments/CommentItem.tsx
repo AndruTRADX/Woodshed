@@ -8,17 +8,19 @@ import {
   DropdownMenuTrigger,
 } from "@sharedUi/dropdown-menu";
 import type { PostCommentResponse } from "@/features/posts/schemas/response/PostCommentResponse";
-import { MoreHorizontal, Trash } from "lucide-react";
+import { MoreHorizontal, Pencil, Trash } from "lucide-react";
 
 interface Props {
   comment: PostCommentResponse;
   isOwnComment: boolean;
+  onEdit: (comment: PostCommentResponse) => void;
   onDelete: (commentId: string) => void;
 }
 
 export default function CommentItem({
   comment,
   isOwnComment,
+  onEdit,
   onDelete,
 }: Props) {
   return (
@@ -44,6 +46,7 @@ export default function CommentItem({
             {formatDistanceToNow(new Date(comment.createdAt), {
               addSuffix: true,
             })}
+            {comment.hasBeenEdited && " · edited"}
           </span>
           {isOwnComment && (
             <DropdownMenu>
@@ -58,6 +61,10 @@ export default function CommentItem({
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={() => onEdit(comment)}>
+                  <Pencil className="min-w-5" />
+                  Edit
+                </DropdownMenuItem>
                 <DropdownMenuItem
                   variant="destructive"
                   onClick={() => onDelete(comment.id)}
