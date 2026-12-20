@@ -1,4 +1,5 @@
 using FluentValidation;
+using Woodshed.Domain.Constraints;
 using Woodshed.Application.Specifications;
 
 namespace Woodshed.Application.Features.Account.Queries.GetPagedFollowers;
@@ -11,7 +12,7 @@ public class GetPagedFollowersQueryValidator : SpecificationParamsValidator<GetP
             .NotNull()
             .NotEmpty()
             .WithMessage("UserId is Required.")
-            .Length(36)
-            .WithMessage("UserId must be 36 characters");
+            .Length(EntityConstraints.IdLength)
+            .WithMessage($"UserId must be {EntityConstraints.IdLength} characters");
     }
 }

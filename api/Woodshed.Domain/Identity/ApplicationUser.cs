@@ -2,30 +2,31 @@ using Microsoft.AspNetCore.Identity;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Woodshed.Domain.Common;
+using Woodshed.Domain.Constraints;
 
 namespace Woodshed.Domain.Identity;
 
 public class ApplicationUser : IdentityUser
 {
     [Column("nick_name")]
-    [MinLength(3)]
-    [MaxLength(64)]
+    [MinLength(UserConstraints.NickNameMinLength)]
+    [MaxLength(UserConstraints.NickNameMaxLength)]
     public string NickName { get; set; } = string.Empty;
 
     [Column("name")]
-    [MaxLength(155)]
+    [MaxLength(UserConstraints.NameMaxLength)]
     public string Name { get; set; } = string.Empty;
 
     [Column("last_name")]
-    [MaxLength(155)]
+    [MaxLength(UserConstraints.LastNameMaxLength)]
     public string LastName { get; set; } = string.Empty;
 
     [Column("biography")]
-    [MaxLength(1024)]
+    [MaxLength(UserConstraints.BiographyMaxLength)]
     public string Biography { get; set; } = string.Empty;
 
     [Column("image_url")]
-    [MaxLength(512)]
+    [MaxLength(UserConstraints.ImageUrlMaxLength)]
     public string ImageUrl { get; set; } = string.Empty;
 
     [Column("created_at")]

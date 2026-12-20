@@ -1,4 +1,5 @@
 using FluentValidation;
+using Woodshed.Domain.Constraints;
 
 namespace Woodshed.Application.Features.Account.Actions.FollowAccount;
 
@@ -10,7 +11,7 @@ public class FollowAccountActionValidator : AbstractValidator<FollowAccountActio
             .NotNull()
             .NotEmpty()
             .WithMessage("TargetUserId is Required.")
-            .Length(36)
-            .WithMessage("TargetUserId must be 36 characters");
+            .Length(EntityConstraints.IdLength)
+            .WithMessage($"TargetUserId must be {EntityConstraints.IdLength} characters");
     }
 }

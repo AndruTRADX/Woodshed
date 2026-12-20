@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Woodshed.Domain.Common;
+using Woodshed.Domain.Constraints;
 using Woodshed.Domain.Identity;
 
 namespace Woodshed.Domain;
@@ -9,11 +10,11 @@ namespace Woodshed.Domain;
 public class UserFollower : BaseDomainModel
 {
     [Column("follower_id")]
-    [MaxLength(36)]
+    [MaxLength(EntityConstraints.IdLength)]
     public string FollowerId { get; set; } = string.Empty;
 
     [Column("followee_id")]
-    [MaxLength(36)]
+    [MaxLength(EntityConstraints.IdLength)]
     public string FolloweeId { get; set; } = string.Empty;
 
     [Column("followed_at")]

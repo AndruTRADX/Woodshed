@@ -1,4 +1,5 @@
 using FluentValidation;
+using Woodshed.Domain.Constraints;
 
 namespace Woodshed.Application.Features.Account.Queries.GetById;
 
@@ -10,7 +11,7 @@ public class GetAccountByIdQueryValidator : AbstractValidator<GetAccountByIdQuer
             .NotNull()
             .NotEmpty()
             .WithMessage("UserId is Required.")
-            .Length(36)
-            .WithMessage("UserId must be 36 characters");
+            .Length(EntityConstraints.IdLength)
+            .WithMessage($"UserId must be {EntityConstraints.IdLength} characters");
     }
 }

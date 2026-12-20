@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Woodshed.Domain.Common;
+using Woodshed.Domain.Constraints;
 using Woodshed.Domain.Identity;
 
 namespace Woodshed.Domain;
@@ -10,11 +11,11 @@ public class Post : BaseDomainModel
 {
     [Column("id")]
     [Key]
-    [MaxLength(36)]
+    [MaxLength(EntityConstraints.IdLength)]
     public string Id { get; set; } = Guid.NewGuid().ToString();
 
     [Column("content")]
-    [MaxLength(3072)]
+    [MaxLength(PostConstraints.ContentMaxLength)]
     public required string Content { get; set; }
 
     [Column("has_been_edited")]
@@ -27,7 +28,7 @@ public class Post : BaseDomainModel
     public DateTime? EditedAt { get; set; }
 
     [Column("user_id")]
-    [MaxLength(36)]
+    [MaxLength(EntityConstraints.IdLength)]
     public string UserId { get; set; } = string.Empty;
 
     public ApplicationUser User { get; set; } = null!;

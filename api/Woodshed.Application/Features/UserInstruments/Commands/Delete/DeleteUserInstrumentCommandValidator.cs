@@ -1,4 +1,5 @@
 using FluentValidation;
+using Woodshed.Domain.Constraints;
 
 namespace Woodshed.Application.Features.UserInstruments.Commands.Delete;
 
@@ -9,7 +10,7 @@ public class DeleteUserInstrumentCommandValidator : AbstractValidator<DeleteUser
         RuleFor(x => x.InstrumentId)
             .NotNull().NotEmpty()
             .WithMessage("InstrumentId is required")
-            .MaximumLength(36)
-            .WithMessage("InstrumentId must not exceed 36 characters");
+            .MaximumLength(EntityConstraints.IdLength)
+            .WithMessage($"InstrumentId must not exceed {EntityConstraints.IdLength} characters");
     }
 }

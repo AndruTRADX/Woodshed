@@ -1,6 +1,7 @@
 using FluentValidation;
 using Microsoft.AspNetCore.Http;
 using SkiaSharp;
+using Woodshed.Application.Constants.Limits;
 
 namespace Woodshed.Application.Features.Account.Actions.AddPhoto;
 
@@ -8,8 +9,6 @@ public class AddPhotoAccountActionValidator : AbstractValidator<AddPhotoAccountA
 {
     private static readonly string[] AllowedExtensions = [".jpg", ".jpeg", ".png", ".webp"];
     private static readonly string[] AllowedContentTypes = ["image/jpeg", "image/png", "image/webp"];
-    private const long MaxFileSizeBytes = 10 * 1024 * 1024;
-    private const int MaxDimensionPx = 4096;
 
     public AddPhotoAccountActionValidator()
     {
@@ -21,8 +20,8 @@ public class AddPhotoAccountActionValidator : AbstractValidator<AddPhotoAccountA
         {
             RuleFor(x => x.Request.File.Length)
                 .GreaterThan(0).WithMessage("File is empty.")
-                .LessThanOrEqualTo(MaxFileSizeBytes)
-                .WithMessage($"File size must not be over {MaxFileSizeBytes / 1024 / 1024} MB.");
+                .LessThanOrEqualTo(UploadLimits.MaxPhotoBytes)
+                .WithMessage($"File size must not be over {UploadLimits.MaxPhotoBytes / 1024 / 1024} MB.");
 
             RuleFor(x => x.Request.File.FileName)
                 .Must(name => AllowedExtensions.Contains(Path.GetExtension(name).ToLowerInvariant()))
@@ -51,8 +50,8 @@ public class AddPhotoAccountActionValidator : AbstractValidator<AddPhotoAccountA
 
             return info.Width > 0
                 && info.Height > 0
-                && info.Width <= MaxDimensionPx
-                && info.Height <= MaxDimensionPx;
+                && info.Width <= UploadLimits.MaxPhotoDimensionPx
+                && info.Height <= UploadLimits.MaxPhotoDimensionPx;
         }
         catch
         {

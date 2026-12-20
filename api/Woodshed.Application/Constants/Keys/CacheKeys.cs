@@ -1,4 +1,4 @@
-namespace Woodshed.Application.Contracts.Caching;
+namespace Woodshed.Application.Constants.Keys;
 
 /// <summary>
 /// Single place where cache keys are defined, so a query and the commands that invalidate it

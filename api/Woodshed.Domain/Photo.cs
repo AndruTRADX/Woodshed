@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Woodshed.Domain.Common;
+using Woodshed.Domain.Constraints;
 using Woodshed.Domain.Identity;
 
 namespace Woodshed.Domain;
@@ -10,19 +11,19 @@ public class Photo : BaseDomainModel
 {
     [Column("id")]
     [Key]
-    [MaxLength(36)]
+    [MaxLength(EntityConstraints.IdLength)]
     public string Id { get; set; } = Guid.NewGuid().ToString();
 
     [Column("url")]
-    [MaxLength(512)]
+    [MaxLength(PhotoConstraints.UrlMaxLength)]
     public required string Url { get; set; }
 
     [Column("public_id")]
-    [MaxLength(255)]
+    [MaxLength(PhotoConstraints.PublicIdMaxLength)]
     public string PublicId { get; set; } = string.Empty;
 
     [Column("user_id")]
-    [MaxLength(36)]
+    [MaxLength(EntityConstraints.IdLength)]
     public string UserId { get; set; } = string.Empty;
 
     [Column("created_at")]

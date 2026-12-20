@@ -1,4 +1,5 @@
 using FluentValidation;
+using Woodshed.Application.Constants.Limits;
 
 namespace Woodshed.Application.Specifications;
 
@@ -11,8 +12,8 @@ public abstract class SpecificationParamsValidator<T> : AbstractValidator<T> whe
             .WithMessage("PageIndex must be greater than 0");
 
         RuleFor(x => x.PageSize)
-            .InclusiveBetween(1, 50)
-            .WithMessage("PageSize must be between 1 and 50");
+            .InclusiveBetween(1, PagingLimits.MaxPageSize)
+            .WithMessage($"PageSize must be between 1 and {PagingLimits.MaxPageSize}");
 
         RuleFor(x => x.Sort)
             .MaximumLength(126)

@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Woodshed.Domain.Common;
+using Woodshed.Domain.Constraints;
 using Woodshed.Domain.Identity;
 
 namespace Woodshed.Domain;
@@ -9,11 +10,11 @@ namespace Woodshed.Domain;
 public class PostLike : BaseDomainModel
 {
     [Column("post_id")]
-    [MaxLength(36)]
+    [MaxLength(EntityConstraints.IdLength)]
     public string PostId { get; set; } = string.Empty;
 
     [Column("user_id")]
-    [MaxLength(36)]
+    [MaxLength(EntityConstraints.IdLength)]
     public string UserId { get; set; } = string.Empty;
 
     [Column("created_at")]

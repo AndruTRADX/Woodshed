@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Http.Features;
 using Woodshed.API.ExceptionHandlers;
 using Woodshed.API.Filters;
 using Woodshed.API.Middleware;
+using Woodshed.Application.Constants.Limits;
 
 namespace Woodshed.API;
 
@@ -32,7 +33,7 @@ public static class ApiServiceRegistration
 
         services.Configure<FormOptions>(opt =>
         {
-            opt.MultipartBodyLengthLimit = 10 * 1024 * 1024;
+            opt.MultipartBodyLengthLimit = UploadLimits.MaxPhotoBytes;
         });
 
         return services;

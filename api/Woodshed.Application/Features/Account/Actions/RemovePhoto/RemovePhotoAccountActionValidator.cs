@@ -1,4 +1,5 @@
 using FluentValidation;
+using Woodshed.Domain.Constraints;
 
 namespace Woodshed.Application.Features.Account.Actions.RemovePhoto;
 
@@ -10,7 +11,7 @@ public class RemovePhotoAccountActionValidator : AbstractValidator<RemovePhotoAc
             .NotNull()
             .NotEmpty()
             .WithMessage("PhotoId is Required.")
-            .Length(36)
-            .WithMessage("PhotoId must be 36 characters");
+            .Length(EntityConstraints.IdLength)
+            .WithMessage($"PhotoId must be {EntityConstraints.IdLength} characters");
     }
 }

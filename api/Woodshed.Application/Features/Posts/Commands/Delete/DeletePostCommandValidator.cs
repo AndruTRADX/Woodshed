@@ -1,4 +1,5 @@
 using FluentValidation;
+using Woodshed.Domain.Constraints;
 
 namespace Woodshed.Application.Features.Posts.Commands.Delete;
 
@@ -9,7 +10,7 @@ public class DeletePostCommandValidator : AbstractValidator<DeletePostCommand>
         RuleFor(x => x.Id)
             .NotNull().NotEmpty()
             .WithMessage("Id is required")
-            .MaximumLength(36)
-            .WithMessage("Id must not exceed 36 characters");
+            .MaximumLength(EntityConstraints.IdLength)
+            .WithMessage($"Id must not exceed {EntityConstraints.IdLength} characters");
     }
 }

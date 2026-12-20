@@ -1,4 +1,5 @@
 using FluentValidation;
+using Woodshed.Domain.Constraints;
 
 namespace Woodshed.Application.Features.UserInstruments.Queries.GetByUserId;
 
@@ -9,7 +10,7 @@ public class GetUserInstrumentsQueryValidator : AbstractValidator<GetUserInstrum
         RuleFor(x => x.UserId)
             .NotNull().NotEmpty()
             .WithMessage("Id is required")
-            .MaximumLength(36)
-            .WithMessage("Id must not exceed 36 characters");
+            .MaximumLength(EntityConstraints.IdLength)
+            .WithMessage($"Id must not exceed {EntityConstraints.IdLength} characters");
     }
 }

@@ -1,4 +1,5 @@
 using FluentValidation;
+using Woodshed.Domain.Constraints;
 
 namespace Woodshed.Application.Features.PostComments.Commands.Update;
 
@@ -9,19 +10,19 @@ public class UpdatePostCommentCommandValidator : AbstractValidator<UpdatePostCom
         RuleFor(x => x.PostId)
             .NotNull().NotEmpty()
             .WithMessage("PostId is required")
-            .Length(36)
-            .WithMessage("PostId must be 36 characters");
+            .Length(EntityConstraints.IdLength)
+            .WithMessage($"PostId must be {EntityConstraints.IdLength} characters");
 
         RuleFor(x => x.CommentId)
             .NotNull().NotEmpty()
             .WithMessage("CommentId is required")
-            .Length(36)
-            .WithMessage("CommentId must be 36 characters");
+            .Length(EntityConstraints.IdLength)
+            .WithMessage($"CommentId must be {EntityConstraints.IdLength} characters");
 
         RuleFor(x => x.Request.Content)
             .NotNull().NotEmpty()
             .WithMessage("Content is required")
-            .MaximumLength(1024)
-            .WithMessage("Content must not exceed 1024 characters");
+            .MaximumLength(PostCommentConstraints.ContentMaxLength)
+            .WithMessage($"Content must not exceed {PostCommentConstraints.ContentMaxLength} characters");
     }
 }

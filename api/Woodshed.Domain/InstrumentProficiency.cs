@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Woodshed.Domain.Common;
+using Woodshed.Domain.Constraints;
 using Woodshed.Domain.Enums;
 
 namespace Woodshed.Domain;
@@ -13,11 +14,11 @@ public class InstrumentProficiency : BaseDomainModel
     public required ProficiencyLevel Code { get; set; } 
 
     [Column("name")]
-    [MaxLength(36)]
+    [MaxLength(InstrumentProficiencyConstraints.NameMaxLength)]
     public required string Name { get; set; }
 
     [Column("description")]
-    [MaxLength(254)]
+    [MaxLength(InstrumentProficiencyConstraints.DescriptionMaxLength)]
     public required string Description { get; set; }
 
     [Column("order")]

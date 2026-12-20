@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Woodshed.Domain.Common;
+using Woodshed.Domain.Constraints;
 using Woodshed.Domain.Enums;
 using Woodshed.Domain.Identity;
 
@@ -10,11 +11,11 @@ namespace Woodshed.Domain;
 public class UserInstrument : BaseDomainModel
 {
     [Column("user_id")]
-    [MaxLength(36)]
+    [MaxLength(EntityConstraints.IdLength)]
     public string UserId { get; set; } = string.Empty;
 
     [Column("instrument_id")]
-    [MaxLength(36)]
+    [MaxLength(EntityConstraints.IdLength)]
     public string InstrumentId { get; set; } = string.Empty;
 
     [Column("started_playing_at")]
