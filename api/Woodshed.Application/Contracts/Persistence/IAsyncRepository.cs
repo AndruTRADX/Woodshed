@@ -1,5 +1,4 @@
 using System.Linq.Expressions;
-using AutoMapper;
 using Woodshed.Application.Contracts.Specifications;
 using Woodshed.Domain.Common;
 
@@ -52,9 +51,8 @@ public interface IAsyncRepository<T> where T : BaseDomainModel
     );
     Task<TResult?> GetFirstAsync<TResult>(
         Expression<Func<T, bool>> predicate,
-        IConfigurationProvider configuration,
-        CancellationToken cancellationToken,
-        object? parameters = null);
+        Func<IQueryable<T>, IQueryable<TResult>> projection,
+        CancellationToken cancellationToken);
 
     void AddEntity(T entity);
     void UpdateEntity(T entity);
@@ -62,6 +60,6 @@ public interface IAsyncRepository<T> where T : BaseDomainModel
 
     Task<T?> GetByIdWithSpec(ISpecification<T> specification, CancellationToken cancellationToken);
     Task<IReadOnlyList<T>> GetAllWithSpec(ISpecification<T> specification, CancellationToken cancellationToken);
-    Task<IReadOnlyList<TResult>> GetAllWithSpec<TResult>(ISpecification<T> specification, IConfigurationProvider configuration, CancellationToken cancellationToken, object? parameters = null);
+    Task<IReadOnlyList<TResult>> GetAllWithSpec<TResult>(ISpecification<T> specification, Func<IQueryable<T>, IQueryable<TResult>> projection, CancellationToken cancellationToken);
     Task<int> CountAsync(ISpecification<T> specification, CancellationToken cancellationToken);
 }

@@ -20,8 +20,9 @@ public class PostLikeController : BaseApiController
     }
 
     [HttpGet]
-    public async Task<ActionResult<ApiResponse<PagedResponse<PostLikeResponse>>>> GetPaged([FromQuery] GetPagedPostLikeQuery query)
+    public async Task<ActionResult<ApiResponse<PagedResponse<PostLikeResponse>>>> GetPaged(string postId, [FromQuery] GetPagedPostLikeQuery query)
     {
+        query.PostId = postId;
         return await Send(query);
     }
 

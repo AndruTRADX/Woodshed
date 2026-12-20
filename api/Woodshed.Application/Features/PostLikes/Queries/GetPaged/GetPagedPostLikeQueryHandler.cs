@@ -2,6 +2,7 @@ using AutoMapper;
 using MediatR;
 using Woodshed.Application.Contracts.Identity;
 using Woodshed.Application.Contracts.Persistence;
+using Woodshed.Application.Mappings;
 using Woodshed.Application.Models.Response.Common;
 using Woodshed.Application.Models.Response.PostLikes;
 using Woodshed.Application.Specifications.PostLikes;
@@ -18,7 +19,7 @@ public class GetPagedPostLikeQueryHandler(IUnitOfWork unitOfWork, IMapper mapper
         var spec = new PostLikeSpecification(request, request.PostId);
 
         var data = await unitOfWork.Repository<PostLike>()
-            .GetAllWithSpec<PostLikeResponse>(spec, mapper.ConfigurationProvider, cancellationToken, new { currentUserId });
+            .GetAllWithSpec(spec, mapper.ProjectionTo<PostLike, PostLikeResponse>(currentUserId), cancellationToken);
 
         var specCount = new PostLikeCountSpecification(request.PostId);
         var totalCount = await unitOfWork.Repository<PostLike>().CountAsync(specCount, cancellationToken);

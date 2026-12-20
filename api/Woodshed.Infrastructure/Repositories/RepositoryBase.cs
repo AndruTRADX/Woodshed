@@ -1,6 +1,4 @@
 using System.Linq.Expressions;
-using AutoMapper;
-using AutoMapper.QueryableExtensions;
 using Microsoft.EntityFrameworkCore;
 using Woodshed.Application.Contracts.Persistence;
 using Woodshed.Application.Contracts.Specifications;
@@ -85,13 +83,10 @@ public class RepositoryBase<T>(AppDbContext dbContext) : IAsyncRepository<T> whe
 
     public async Task<TResult?> GetFirstAsync<TResult>(
         Expression<Func<T, bool>> predicate,
-        IConfigurationProvider configuration,
-        CancellationToken cancellationToken,
-        object? parameters = null)
+        Func<IQueryable<T>, IQueryable<TResult>> projection,
+        CancellationToken cancellationToken)
     {
-        return await _dbContext.Set<T>()
-            .Where(predicate)
-            .ProjectTo<TResult>(configuration, parameters)
+        return await projection(_dbContext.Set<T>().Where(predicate))
             .FirstOrDefaultAsync(cancellationToken);
     }
 
@@ -120,10 +115,9 @@ public class RepositoryBase<T>(AppDbContext dbContext) : IAsyncRepository<T> whe
         return await ApplySpecification(specification).ToListAsync(cancellationToken);
     }
 
-    public async Task<IReadOnlyList<TResult>> GetAllWithSpec<TResult>(ISpecification<T> specification, IConfigurationProvider configuration, CancellationToken cancellationToken, object? parameters = null)
+    public async Task<IReadOnlyList<TResult>> GetAllWithSpec<TResult>(ISpecification<T> specification, Func<IQueryable<T>, IQueryable<TResult>> projection, CancellationToken cancellationToken)
     {
-        return await ApplySpecification(specification)
-            .ProjectTo<TResult>(configuration, parameters)
+        return await projection(ApplySpecification(specification))
             .ToListAsync(cancellationToken);
     }
 

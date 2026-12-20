@@ -3,6 +3,7 @@ using MediatR;
 using Woodshed.Application.Contracts.Identity;
 using Woodshed.Application.Contracts.Persistence;
 using Woodshed.Application.Exceptions;
+using Woodshed.Application.Mappings;
 using Woodshed.Application.Models.Response.Common;
 using Woodshed.Application.Models.Response.Posts;
 using Woodshed.Domain;
@@ -16,11 +17,10 @@ public class GetPostByIdQueryHandler(IUnitOfWork unitOfWork, IMapper mapper, IUs
         var currentUserId = userAccessor.GetUserId();
 
         var response = await unitOfWork.Repository<Post>()
-            .GetFirstAsync<PostResponse>(
+            .GetFirstAsync(
                 predicate: x => x.Id == request.Id,
-                configuration: mapper.ConfigurationProvider,
-                cancellationToken: cancellationToken,
-                new { currentUserId }
+                projection: mapper.ProjectionTo<Post, PostResponse>(currentUserId),
+                cancellationToken: cancellationToken
             ) ?? throw new NotFoundException(nameof(Post), request.Id);
 
         return new ApiResponse<PostResponse>(response);

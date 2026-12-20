@@ -19,3 +19,11 @@ Also, if you think the effects are shitty, my bad: I'm not much of a pianist, bu
 ## Piano-like interface
 
 As mentioned in the previous section, I want Woodshed to be a personalized experience for musicians, so the application tries to have some sort of resemblance to an actual piano. I took inspiration from real pianos to design it.
+
+## Users go through ASP.NET Identity, not the repository
+
+`ApplicationUser` inherits from `IdentityUser`, so it can't use the generic repository (`IAsyncRepository<T>` only accepts `BaseDomainModel` entities). Users are read and changed through `UserManager` in `UserAccountService`, and saved with `IUnitOfWork.SaveChangesAsync`, which works because both share the same `AppDbContext`. Everything else goes through the repository.
+
+## The domain depends on ASP.NET Identity
+
+`ApplicationUser : IdentityUser` means `Woodshed.Domain` references `Microsoft.Extensions.Identity.Stores`. This is a conscious trade-off: separating a domain `User` from the Identity user would need a second table (or a 1:1 link), extra mapping and changes in every service that touches users, for very little gain in this project. If the domain ever needs to be independent from Identity, this is the place to start.

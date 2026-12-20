@@ -21,7 +21,7 @@ public class AddPhotoAccountCommandHandler(
     {
         var userId = userAccessor.GetUserId();
 
-        var uploadResults = await photoService.UploadPhoto(request.Request.File, cancellationToken)
+        var uploadResults = await photoService.UploadPhoto(request.File!, cancellationToken)
             ?? throw new BadRequestException("Failed to upload photo");
 
         Photo photo;

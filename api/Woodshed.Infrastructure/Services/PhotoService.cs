@@ -1,9 +1,9 @@
 using CloudinaryDotNet;
 using CloudinaryDotNet.Actions;
-using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Options;
 using SkiaSharp;
 using Woodshed.Application.Contracts.Photos;
+using Woodshed.Application.Models.Files;
 using Woodshed.Application.Models.Photos;
 using Woodshed.Infrastructure.Models;
 
@@ -43,7 +43,7 @@ public class PhotoService : IPhotoService
         return result.Result;
     }
 
-    public async Task<PhotoUploadResults?> UploadPhoto(IFormFile file, CancellationToken cancellationToken)
+    public async Task<PhotoUploadResults?> UploadPhoto(FileUpload file, CancellationToken cancellationToken)
     {
         if (file.Length == 0)
         {

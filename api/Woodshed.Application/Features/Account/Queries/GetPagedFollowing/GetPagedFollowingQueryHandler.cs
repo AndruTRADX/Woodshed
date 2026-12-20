@@ -2,6 +2,7 @@ using AutoMapper;
 using MediatR;
 using Woodshed.Application.Contracts.Identity;
 using Woodshed.Application.Contracts.Persistence;
+using Woodshed.Application.Mappings;
 using Woodshed.Application.Models.Response.Common;
 using Woodshed.Application.Models.Response.Follow;
 using Woodshed.Application.Specifications.AccountFollowers;
@@ -18,7 +19,7 @@ public class GetPagedFollowingQueryHandler(IMapper mapper, IUnitOfWork unitOfWor
         var spec = new FollowingSpecification(request);
 
         var data = await unitOfWork.Repository<UserFollower>()
-            .GetAllWithSpec<FolloweeResponse>(spec, mapper.ConfigurationProvider, cancellationToken, new { currentUserId });
+            .GetAllWithSpec(spec, mapper.ProjectionTo<UserFollower, FolloweeResponse>(currentUserId), cancellationToken);
 
         var specCount = new FollowingCountSpecification(request);
         var totalCount = await unitOfWork.Repository<UserFollower>().CountAsync(specCount, cancellationToken);

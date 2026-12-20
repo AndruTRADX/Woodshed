@@ -1,7 +1,4 @@
 using AutoMapper;
-using Woodshed.Application.Models.Request.PostComments;
-using Woodshed.Application.Models.Request.Posts;
-using Woodshed.Application.Models.Request.UserInstruments;
 using Woodshed.Application.Models.Response.Follow;
 using Woodshed.Application.Models.Response.Identity;
 using Woodshed.Application.Models.Response.InstrumentProficiencies;
@@ -18,6 +15,8 @@ namespace Woodshed.Application.Mappings;
 
 public class MappingProfiles : Profile
 {
+    public static object Parameters(string? currentUserId) => new { currentUserId };
+
     public MappingProfiles()
     {
         string? currentUserId = null;

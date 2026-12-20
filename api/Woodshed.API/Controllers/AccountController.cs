@@ -2,6 +2,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
+using Woodshed.API.Extensions;
 using Woodshed.API.Security;
 using Woodshed.Application.Features.Account.Commands.AddPhoto;
 using Woodshed.Application.Features.Account.Commands.EditAccount;
@@ -14,7 +15,6 @@ using Woodshed.Application.Features.Account.Queries.GetPagedFollowers;
 using Woodshed.Application.Features.Account.Queries.GetPagedFollowing;
 using Woodshed.Application.Features.Account.Queries.GetPagedPhotos;
 using Woodshed.Application.Models.Request.Identity;
-using Woodshed.Application.Models.Request.Photos;
 using Woodshed.Application.Models.Response.Common;
 using Woodshed.Application.Models.Response.Follow;
 using Woodshed.Application.Models.Response.Identity;
@@ -39,9 +39,9 @@ public class AccountController : BaseApiController
 
     [HttpPost("photos")]
     [EnableRateLimiting(RateLimitPolicies.Uploads)]
-    public async Task<ActionResult<ApiResponse<PhotoResponse>>> AddPhoto([FromForm] AddPhotoRequest request)
+    public async Task<ActionResult<ApiResponse<PhotoResponse>>> AddPhoto([FromForm] IFormFile? file)
     {
-        return await Send(new AddPhotoAccountCommand { Request = request });
+        return await Send(new AddPhotoAccountCommand { File = file?.ToFileUpload() });
     }
 
     [HttpDelete("photos/{photoId}")]

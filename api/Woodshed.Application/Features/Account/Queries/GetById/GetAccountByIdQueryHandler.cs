@@ -11,7 +11,7 @@ public class GetAccountByIdQueryHandler(IUserAccountService accountService, IUse
     {
         var currentUserId = userAccessor.GetUserId();
 
-        var account = await accountService.GetUserAccount(request.UserId, cancellationToken, new { currentUserId });
+        var account = await accountService.GetUserAccount(request.UserId, currentUserId, cancellationToken);
 
         return new ApiResponse<UserAccountResponse>(account);
     }

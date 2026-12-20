@@ -1,9 +1,9 @@
 using CloudinaryDotNet;
 using CloudinaryDotNet.Actions;
-using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Options;
 using Woodshed.Application.Contracts.Videos;
 using Woodshed.Application.Exceptions;
+using Woodshed.Application.Models.Files;
 using Woodshed.Application.Models.Videos;
 using Woodshed.Infrastructure.Models;
 
@@ -27,7 +27,7 @@ public class VideoService : IVideoService
         _cloudinary = new Cloudinary(new Account(settings.CloudName, settings.ApiKey, settings.ApiSecret));
     }
 
-    public async Task<VideoUploadResults?> UploadVideo(IFormFile file, CancellationToken cancellationToken)
+    public async Task<VideoUploadResults?> UploadVideo(FileUpload file, CancellationToken cancellationToken)
     {
         if (file.Length == 0)
         {

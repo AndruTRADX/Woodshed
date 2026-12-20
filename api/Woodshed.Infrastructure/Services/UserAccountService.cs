@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Woodshed.Application.Contracts.Identity;
 using Woodshed.Application.Contracts.Persistence;
 using Woodshed.Application.Exceptions;
+using Woodshed.Application.Mappings;
 using Woodshed.Application.Models.Response.Identity;
 using Woodshed.Domain;
 using Woodshed.Domain.Identity;
@@ -13,11 +14,11 @@ namespace Woodshed.Infrastructure.Services;
 
 public class UserAccountService(UserManager<ApplicationUser> userManager, IUnitOfWork unitOfWork, IMapper mapper) : IUserAccountService
 {
-    public async Task<UserAccountResponse> GetUserAccount(string userId, CancellationToken cancellationToken, object? parameters = null)
+    public async Task<UserAccountResponse> GetUserAccount(string userId, string? currentUserId, CancellationToken cancellationToken)
     {
         return await userManager.Users
             .Where(u => u.Id == userId)
-            .ProjectTo<UserAccountResponse>(mapper.ConfigurationProvider, parameters)
+            .ProjectTo<UserAccountResponse>(mapper.ConfigurationProvider, MappingProfiles.Parameters(currentUserId))
             .FirstOrDefaultAsync(cancellationToken)
             ?? throw new NotFoundException("UserAccount", userId);
     }
@@ -45,7 +46,7 @@ public class UserAccountService(UserManager<ApplicationUser> userManager, IUnitO
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return await GetUserAccount(userId, cancellationToken, new { currentUserId = userId });
+        return await GetUserAccount(userId, userId, cancellationToken);
     }
 
     public async Task<Photo> AddPhotoAsync(string userId, string url, string publicId, CancellationToken cancellationToken)
